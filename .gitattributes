@@ -1,0 +1,23 @@
+# Normalizza fine riga (LF) per evitare conflitti tra Windows, macOS e Linux nel team
+* text=auto eol=lf
+
+*.html text eol=lf
+*.php text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.sql text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sh text eol=lf
+.htaccess text eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff2 binary
+*.ttf binary
+*.pdf binary

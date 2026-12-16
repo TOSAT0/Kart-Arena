@@ -1,0 +1,32 @@
+# Configurazioni locali e credenziali
+.env
+.env.*
+!.env.example
+src/php/config.local.php
+
+# File caricati dagli utenti (manteniamo solo la cartella)
+src/uploads/*
+!src/uploads/.gitkeep
+
+# Log e file temporanei
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+# Dipendenze / cache locali
+node_modules/
+vendor/
+
+# IDE ed editor
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# File di sistema
+.DS_Store
+._*
+Thumbs.db
+desktop.ini

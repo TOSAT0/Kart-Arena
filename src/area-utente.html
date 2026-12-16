@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Area utente · Kart Arena</title>
+
+    <meta name="description" content="Area utente Kart Arena: consulta le tue statistiche, gestisci le prenotazioni attive e controlla i tuoi tempi sul giro." />
+    <meta name="keywords" content="Kart Arena, area utente, prenotazioni kart, tempi sul giro, storico sessioni" />
+    <!-- Pagina riservata all'utente loggato: esclusa dall'indicizzazione dei motori di ricerca -->
+    <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="stylesheet" href="style/desktop.css" media="screen" />
+    <link rel="stylesheet" href="style/mobile.css" media="screen and (max-width: 768px)" />
+    <link rel="stylesheet" href="style/print.css" media="print" />
+</head>
+<body id="top">
+    <header>
+        <a id="logo" href="index.html" lang="en">Kart Arena</a>
+
+        <!-- Menu mobile degradabile anche senza JavaScript -->
+        <input type="checkbox" id="navCheck" />
+        <label for="navCheck" id="menuButton">Menu</label>
+
+        <nav id="menu">
+            <ul>
+                <li><a href="index.html" lang="en">Home</a></li>
+                <li><a href="circuiti.html">Circuiti</a></li>
+                <li><a href="kart.html">Kart</a></li>
+                <li><a href="prenota.html">Prenota</a></li>
+            </ul>
+        </nav>
+
+        <button type="button" id="themeToggle">Tema chiaro</button>
+
+        <!-- Pilota loggato (senza link circolare sulla pagina corrente) -->
+        <nav id="userMenu">
+            <ul>
+                <li id="currentLink"><!-- [usernameUtente] -->Area utente</li>
+                <li><a href="logout.php">Esci</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <nav id="breadcrumb">
+        <p>Ti trovi in: <a href="index.html" lang="en">Home</a> &gt; Area utente</p>
+    </nav>
+
+    <main>
+        <div class="intestazioneProfilo">
+            <div>
+                <p class="etichettaSezione">Telemetria personale · <span lang="en">box</span> pilota</p>
+                <h1>Area utente<!-- [nomePilota] --></h1>
+                <p class="codicePilota">Codice pilota: <strong><!-- [codicePilota] --></strong> (comunicalo allo <span lang="en">staff</span> al <span lang="en">box</span> per salvare i tuoi tempi anche quando prenota un amico).</p>
+            </div>
+            <div class="azioniProfilo">
+                <!-- [patentePilota] Es. <p class="badgePatente">Patente: 150<abbr title="centimetri cubici">cc</abbr> <span lang="en">Master</span></p> -->
+            </div>
+        </div>
+
+        <!-- Ancore interne per navigare rapidamente tra le sezioni della pagina -->
+        <nav class="indicePagina">
+            <ul>
+                <li><a href="#riepilogoPilota">Riepilogo stagione</a></li>
+                <li><a href="#prenotazioniAttive">Prenotazioni attive</a></li>
+                <li><a href="#tempiPilota">Sessioni e tempi</a></li>
+                <li><a href="#storicoPrenotazioni">Storico prenotazioni</a></li>
+            </ul>
+        </nav>
+
+        <!-- Messaggi di conferma o errore -->
+        <div id="messaggioUtente"><!-- [messaggioUtente] --></div>
+
+        <!-- Sezione 1: riepilogo statistiche (generato da PHP) -->
+        <section id="riepilogoPilota">
+            <h2>Riepilogo stagione</h2>
+            <!-- [riepilogoStatistiche] Popolato dinamicamente da PHP (<dl class="listaStatistiche"> con <dt>/<dd> e <time>) -->
+        </section>
+
+        <!-- Sezione 2: prenotazioni attive (tabella generata da PHP) -->
+        <section id="prenotazioniAttive">
+            <div class="testaSezione">
+                <h2>Le tue prenotazioni attive</h2>
+                <a class="btnPrimario" href="prenota.html">Nuova prenotazione</a>
+            </div>
+            <p class="hintForm" id="descrizionePrenotazioniAttive">Elenco delle sessioni prenotate in programma, con possibilità di modifica o annullamento.</p>
+
+            <div class="tabellaWrapper">
+                <!-- [tabellaPrenotazioniAttive] Popolata dinamicamente da PHP (<table> con id, caption, thead, tbody, tfoot, scope, id/headers, data-title, <time> e form POST per Annulla; oppure stato vuoto) -->
+            </div>
+        </section>
+
+        <!-- Sezione 3: tempi sul giro registrati (tabella generata da PHP da partecipanti_sessione WHERE utente_id = ?) -->
+        <section id="tempiPilota">
+            <h2>Le tue sessioni e i tuoi tempi</h2>
+            <p class="hintForm" id="descrizioneTempiPilota">Storico delle posizioni finali e dei migliori giri registrati in pista, incluse le gare prenotate da altri piloti in cui è stato collegato il tuo <span lang="en">account</span>.</p>
+
+            <div class="tabellaWrapper">
+                <!-- [tabellaTempiPilota] Popolata dinamicamente da PHP (<table> con Data <time>, Circuito, Nome in pista, Posizione, Giro veloce, id, caption, thead, tbody, tfoot, scope, id/headers, data-title; oppure stato vuoto) -->
+            </div>
+            <!-- [paginazioneTempiPilota] <nav> generata via GET da PHP -->
+        </section>
+
+        <!-- Sezione 4: storico prenotazioni concluse (tabella generata da PHP) -->
+        <section id="storicoPrenotazioni">
+            <div class="testaSezione">
+                <h2>Storico prenotazioni</h2>
+                <a class="btnSecondario" href="circuiti.html">Esplora tutti i circuiti</a>
+            </div>
+            <p class="hintForm" id="descrizioneStorico">Elenco delle sessioni già concluse con collegamento rapido per prenotare nuovamente lo stesso circuito.</p>
+
+            <div class="tabellaWrapper">
+                <!-- [tabellaStoricoPrenotazioni] Popolata dinamicamente da PHP (<table> con id, caption, thead, tbody, tfoot, scope, id/headers, data-title, <time> e link Prenota di nuovo; oppure stato vuoto) -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <section>
+            <h2>Info utili</h2>
+            <p><abbr title="Martedì">Mar</abbr>–<abbr title="Domenica">Dom</abbr> · 18:00 – 23:00</p>
+            <p>Via della Pista 18, Padova (<abbr title="Padova">PD</abbr>)</p>
+        </section>
+
+        <section>
+            <h2>Contatti</h2>
+            <address>
+                <p><abbr title="Telefono">Tel.</abbr> <a href="tel:+390490001234">+39 049 000 1234</a></p>
+                <p><span lang="en">Email</span>: <a href="mailto:info@kartarena.example">info@kartarena.example</a></p>
+            </address>
+        </section>
+
+        <nav>
+            <h2>Esplora</h2>
+            <ul>
+                <li><a href="circuiti.html">Circuiti</a></li>
+                <li><a href="kart.html">Kart</a></li>
+                <li><a href="prenota.html">Prenota</a></li>
+            </ul>
+        </nav>
+
+        <nav>
+            <h2>Sito</h2>
+            <ul>
+                <li><a href="mappa-sito.html">Mappa del sito</a></li>
+                <li>Area utente</li>
+                <li><a href="area-admin.html">Area <span lang="en">admin</span></a></li>
+            </ul>
+        </nav>
+
+        <div class="footer-bottom">
+            <p>&copy; <span lang="en">Kart Arena</span> · Progetto universitario · <span lang="en">Privacy</span> · <span lang="en">Cookie</span></p>
+            <a href="#top">Torna su</a>
+        </div>
+    </footer>
+</body>
+</html>

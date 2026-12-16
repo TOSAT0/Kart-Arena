@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Area admin · Kart Arena</title>
+
+    <meta name="description" content="Pannello di amministrazione di Kart Arena per la gestione di prenotazioni, piloti e circuiti del catalogo." />
+    <meta name="keywords" content="Kart Arena, area admin, gestione prenotazioni, assegnazione piloti, gestione circuiti" />
+    <!-- Pagina riservata agli amministratori: esclusa dall'indicizzazione dei motori di ricerca -->
+    <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="stylesheet" href="style/desktop.css" media="screen" />
+    <link rel="stylesheet" href="style/mobile.css" media="screen and (max-width: 768px)" />
+    <link rel="stylesheet" href="style/print.css" media="print" />
+</head>
+<body id="top">
+    <header>
+        <a id="logo" href="index.html" lang="en">Kart Arena</a>
+
+        <!-- Menu mobile degradabile anche senza JavaScript -->
+        <input type="checkbox" id="navCheck" />
+        <label for="navCheck" id="menuButton">Menu</label>
+
+        <nav id="menu">
+            <ul>
+                <li><a href="index.html" lang="en">Home</a></li>
+                <li><a href="circuiti.html">Circuiti</a></li>
+                <li><a href="kart.html">Kart</a></li>
+                <li><a href="prenota.html">Prenota</a></li>
+            </ul>
+        </nav>
+
+        <button type="button" id="themeToggle">Tema chiaro</button>
+
+        <nav id="userMenu">
+            <ul>
+                <li id="currentLink">Area <span lang="en">admin</span></li>
+                <li><a href="logout.php">Esci</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <nav id="breadcrumb">
+        <p>Ti trovi in: <a href="index.html" lang="en">Home</a> &gt; Area <span lang="en">admin</span></p>
+    </nav>
+
+    <main>
+        <div class="intestazioneAdmin">
+            <p class="etichettaSezione">Direzione impianto · pannello di controllo</p>
+            <h1>Area amministrazione</h1>
+            <p class="pageIntro">Segui le prenotazioni del giorno, assegna i piloti al <span lang="en">box</span> e gestisci i circuiti in catalogo.</p>
+
+            <!-- Ancore interne per navigare rapidamente tra le sezioni del pannello -->
+            <nav class="indicePagina">
+                <ul>
+                    <li><a href="#gestionePrenotazioni">Prenotazioni</a></li>
+                    <li><a href="#circuitiCatalogo">Circuiti in catalogo</a></li>
+                    <li><a href="#aggiungiCircuito">Nuovo circuito</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Messaggi di conferma o errore -->
+        <div id="messaggioAdmin"><!-- [messaggioAdmin] --></div>
+
+        <!-- Sezione 1: prenotazioni dei piloti e check-in -->
+        <section id="gestionePrenotazioni">
+            <h2>Prenotazioni</h2>
+            <p class="hintForm" id="descrizioneTabellaPrenotazioni">Elenco delle prenotazioni effettuate dai piloti con codice, data, turno, circuito, referente, posti assegnati, stato e azioni di gestione.</p>
+
+            <!-- [kpiPrenotazioniOggi] Popolato dinamicamente da PHP (<dl class="kpiGrid"> con sessioni oggi, posti prenotati, posti con nome, da assegnare) -->
+
+            <!-- Filtro via GET: funziona anche con JavaScript disattivato -->
+            <form id="filtroPrenotazioni" action="area-admin.php" method="get">
+                <div class="campoForm">
+                    <label for="filtroMostra">Mostra</label>
+                    <select id="filtroMostra" name="filtro">
+                        <option value="oggi" selected="selected">Oggi</option>
+                        <option value="prossime">Prossime</option>
+                        <option value="passate">Passate</option>
+                        <option value="tutte">Tutte</option>
+                    </select>
+                </div>
+
+                <div class="campoForm">
+                    <label for="filtroCircuito">Circuito</label>
+                    <select id="filtroCircuito" name="circuito">
+                        <option value="">Tutti i circuiti</option>
+                        <!-- [opzioniCircuitiFiltro] Popolate dinamicamente da PHP -->
+                    </select>
+                </div>
+
+                <div class="campoForm">
+                    <label for="filtroStato">Stato</label>
+                    <select id="filtroStato" name="stato">
+                        <option value="">Tutti gli stati</option>
+                        <option value="prenotata">Prenotata</option>
+                        <option value="piloti_assegnati">Piloti assegnati</option>
+                        <option value="conclusa">Conclusa</option>
+                        <option value="non_presentata">Non presentata</option>
+                    </select>
+                </div>
+
+                <div class="campoForm">
+                    <label for="filtroCerca">Cerca</label>
+                    <input type="search" id="filtroCerca" name="q" maxlength="60" placeholder="Codice, referente o pilota" />
+                </div>
+
+                <div class="campoForm">
+                    <button type="submit">Filtra</button>
+                </div>
+            </form>
+
+            <div class="tabellaWrapper">
+                <!-- [tabellaPrenotazioniAdmin] Popolata dinamicamente da PHP (<table> con id, caption, thead, tbody, tfoot, scope, id/headers, data-title, <time>, link "Gestisci piloti" verso admin-piloti.php?codice=... e form POST per Elimina) -->
+            </div>
+
+            <!-- [paginazionePrenotazioniAdmin] <nav> generata via GET da PHP -->
+
+            <details class="legendaStati">
+                <summary>Come leggere gli stati delle prenotazioni</summary>
+                <p class="hintForm">Tranne “Non presentata”, lo stato si aggiorna in automatico in base all'orario del turno e ai nomi inseriti.</p>
+                <dl>
+                    <dt>Prenotata</dt>
+                    <dd>Sessione futura con nomi dei piloti ancora da completare al <span lang="en">box</span>.</dd>
+                    <dt>Piloti assegnati</dt>
+                    <dd>Ogni posto ha il suo nome in pista: la sessione è pronta a partire.</dd>
+                    <dt>Conclusa</dt>
+                    <dd>Sessione svolta con nomi e tempi salvati (collegati agli <span lang="en">account</span> dove presenti).</dd>
+                    <dt>Non presentata</dt>
+                    <dd>Segnata manualmente dallo <span lang="en">staff</span> se il gruppo non si presenta al turno.</dd>
+                </dl>
+            </details>
+        </section>
+
+        <!-- Sezione 2: elenco dei circuiti attivi in catalogo (tabella generata da PHP) -->
+        <section id="circuitiCatalogo">
+            <div class="testaSezione">
+                <h2>Circuiti attivi in catalogo</h2>
+                <a class="btnPrimario" href="#aggiungiCircuito">Aggiungi nuovo circuito</a>
+            </div>
+            <p class="hintForm" id="descrizioneTabellaCircuiti">Elenco dei circuiti attualmente disponibili per le prenotazioni, con difficoltà, lunghezza, numero di curve, settori e azioni di gestione.</p>
+
+            <div class="tabellaWrapper">
+                <!-- [tabellaCircuitiCatalogo] Popolata dinamicamente da PHP (<table> con id, caption, thead, tbody, tfoot, scope, id/headers, data-title e form POST per Elimina) -->
+            </div>
+        </section>
+
+        <!-- Sezione 3: inserimento nuovo circuito -->
+        <section id="aggiungiCircuito">
+            <h2>Aggiungi un nuovo circuito</h2>
+
+            <!-- Contenitore per messaggi di conferma o errori lato client/server -->
+            <div id="messaggioCircuito"><!-- [messaggioCircuito] --></div>
+
+            <p class="notaForm">I campi contrassegnati con * sono obbligatori.</p>
+
+            <!-- enctype="multipart/form-data" è obbligatorio per inviare file (foto e mappa) a PHP -->
+            <form id="formNuovoCircuito" action="area-admin.php" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="azione" value="aggiungi_circuito" />
+
+                <!-- 1. Dati principali del circuito -->
+                <fieldset>
+                    <legend>Dati generali del circuito</legend>
+
+                    <div class="campoForm">
+                        <label for="nomeCircuito">Nome circuito *</label>
+                        <input type="text" id="nomeCircuito" name="nome" maxlength="80" placeholder="Es. Passo Alpino" required="required" />
+                    </div>
+
+                    <div class="campoForm">
+                        <label for="sottotitoloCircuito">Sottotitolo / ambientazione *</label>
+                        <input type="text" id="sottotitoloCircuito" name="sottotitolo" maxlength="120" placeholder="Es. Discesa tra i pascoli alpini" required="required" />
+                    </div>
+
+                    <div class="campoForm">
+                        <label for="difficoltaCircuito">Difficoltà *</label>
+                        <select id="difficoltaCircuito" name="difficolta" required="required">
+                            <option value="">Seleziona una difficoltà</option>
+                            <option value="Base · 50cc">Base · 50cc</option>
+                            <option value="Intermedia · 100cc">Intermedia · 100cc</option>
+                            <option value="Avanzata · 150cc">Avanzata · 150cc</option>
+                            <option value="Master · 150cc+">Master · 150cc+</option>
+                        </select>
+                    </div>
+
+                    <div class="campoForm">
+                        <label for="lunghezzaCircuito">Lunghezza in metri *</label>
+                        <input type="number" id="lunghezzaCircuito" name="lunghezza" min="300" max="5000" step="10" placeholder="Es. 1250" required="required" />
+                        <p class="hintForm">Inserisci un valore intero tra 300 e 5000 metri.</p>
+                    </div>
+
+                    <div class="campoForm">
+                        <label for="curveCircuito">Numero di curve *</label>
+                        <input type="number" id="curveCircuito" name="curve" min="4" max="40" placeholder="Es. 8" required="required" />
+                        <p class="hintForm">Valore compreso tra 4 e 40 curve.</p>
+                    </div>
+
+                    <div class="campoForm">
+                        <label for="descrizioneCircuito">Descrizione del percorso *</label>
+                        <textarea id="descrizioneCircuito" name="descrizione" rows="4" maxlength="1000" placeholder="Descrivi le caratteristiche tecniche del tracciato, i sorpassi e le insidie principali." required="required"></textarea>
+                    </div>
+                </fieldset>
+
+                <!-- 2. Immagini del circuito (foto + testo alternativo + mappa) -->
+                <fieldset>
+                    <legend>Immagini del circuito</legend>
+
+                    <div class="campoForm">
+                        <label for="immagineCircuito">Foto di presentazione *</label>
+                        <input type="file" id="immagineCircuito" name="immagine" accept="image/webp,image/jpeg,image/png" required="required" />
+                        <p class="hintForm">Formati accettati: <span lang="en">WebP</span>, <span lang="en">JPG</span> o <span lang="en">PNG</span> (max 2 <abbr title="Megabyte">MB</abbr>, proporzione 16:9).</p>
+                    </div>
+
+                    <div class="campoForm">
+                        <label for="altImmagineCircuito">Descrizione della foto (testo alternativo) *</label>
+                        <input type="text" id="altImmagineCircuito" name="alt_immagine" maxlength="100" placeholder="Es. Tracciato asfaltato immerso nei prati alpini con cordoli rossi e bianchi" required="required" />
+                        <p class="hintForm">Necessaria per <span lang="en">screen reader</span> e <abbr title="Search Engine Optimization" lang="en">SEO</abbr> (75–100 caratteri).</p>
+                    </div>
+
+                    <div class="campoForm">
+                        <label for="mappaCircuito">Mappa del tracciato *</label>
+                        <input type="file" id="mappaCircuito" name="mappa" accept="image/png,image/svg+xml,image/webp" required="required" />
+                        <p class="hintForm">Formati accettati: <span lang="en">PNG</span>, <span lang="en">SVG</span> o <span lang="en">WebP</span> (max 2 <abbr title="Megabyte">MB</abbr>, sfondo trasparente).</p>
+                    </div>
+                </fieldset>
+
+                <!-- 3. Settori del tracciato (tutti presenti in HTML per funzionare anche senza JavaScript) -->
+                <fieldset>
+                    <legend>Settori e modalità del kart lungo il tracciato</legend>
+                    <p class="hintForm">Suddividi il giro da 1 a 3 settori. Il settore 1 è obbligatorio; la somma delle percentuali inserite deve essere pari al 100%.</p>
+
+                    <div class="gruppoSettore">
+                        <h3>Settore 1 (obbligatorio)</h3>
+                        <div class="campoForm">
+                            <label for="modalitaSettore1">Modalità settore 1 *</label>
+                            <select id="modalitaSettore1" name="settore1_modalita" required="required">
+                                <option value="Classica">Classica</option>
+                                <option value="Antigravità">Antigravità</option>
+                                <option value="Classica subacquea">Classica subacquea</option>
+                                <option value="Antigravità subacquea">Antigravità subacquea</option>
+                                <option value="Deltaplano">Deltaplano</option>
+                            </select>
+                        </div>
+                        <div class="campoForm">
+                            <label for="percentualeSettore1">Percentuale settore 1 (%) *</label>
+                            <input type="number" id="percentualeSettore1" name="settore1_percentuale" min="1" max="100" value="100" required="required" />
+                        </div>
+                    </div>
+
+                    <div class="gruppoSettore">
+                        <h3>Settore 2 (opzionale)</h3>
+                        <div class="campoForm">
+                            <label for="modalitaSettore2">Modalità settore 2</label>
+                            <select id="modalitaSettore2" name="settore2_modalita">
+                                <option value="">Nessun secondo settore</option>
+                                <option value="Classica">Classica</option>
+                                <option value="Antigravità">Antigravità</option>
+                                <option value="Classica subacquea">Classica subacquea</option>
+                                <option value="Antigravità subacquea">Antigravità subacquea</option>
+                                <option value="Deltaplano">Deltaplano</option>
+                            </select>
+                        </div>
+                        <div class="campoForm">
+                            <label for="percentualeSettore2">Percentuale settore 2 (%)</label>
+                            <input type="number" id="percentualeSettore2" name="settore2_percentuale" min="0" max="99" placeholder="0" />
+                        </div>
+                    </div>
+
+                    <div class="gruppoSettore">
+                        <h3>Settore 3 (opzionale)</h3>
+                        <div class="campoForm">
+                            <label for="modalitaSettore3">Modalità settore 3</label>
+                            <select id="modalitaSettore3" name="settore3_modalita">
+                                <option value="">Nessun terzo settore</option>
+                                <option value="Classica">Classica</option>
+                                <option value="Antigravità">Antigravità</option>
+                                <option value="Classica subacquea">Classica subacquea</option>
+                                <option value="Antigravità subacquea">Antigravità subacquea</option>
+                                <option value="Deltaplano">Deltaplano</option>
+                            </select>
+                        </div>
+                        <div class="campoForm">
+                            <label for="percentualeSettore3">Percentuale settore 3 (%)</label>
+                            <input type="number" id="percentualeSettore3" name="settore3_percentuale" min="0" max="98" placeholder="0" />
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="azioniForm">
+                    <button type="submit">Pubblica circuito</button>
+                    <button type="reset">Svuota campi</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <section>
+            <h2>Info utili</h2>
+            <p><abbr title="Martedì">Mar</abbr>–<abbr title="Domenica">Dom</abbr> · 18:00 – 23:00</p>
+            <p>Via della Pista 18, Padova (<abbr title="Padova">PD</abbr>)</p>
+        </section>
+
+        <section>
+            <h2>Contatti</h2>
+            <address>
+                <p><abbr title="Telefono">Tel.</abbr> <a href="tel:+390490001234">+39 049 000 1234</a></p>
+                <p><span lang="en">Email</span>: <a href="mailto:info@kartarena.example">info@kartarena.example</a></p>
+            </address>
+        </section>
+
+        <nav>
+            <h2>Esplora</h2>
+            <ul>
+                <li><a href="circuiti.html">Circuiti</a></li>
+                <li><a href="kart.html">Kart</a></li>
+                <li><a href="prenota.html">Prenota</a></li>
+            </ul>
+        </nav>
+
+        <nav>
+            <h2>Sito</h2>
+            <ul>
+                <li><a href="mappa-sito.html">Mappa del sito</a></li>
+                <li><a href="area-utente.html">Area utente</a></li>
+                <li>Area <span lang="en">admin</span></li>
+            </ul>
+        </nav>
+
+        <div class="footer-bottom">
+            <p>&copy; <span lang="en">Kart Arena</span> · Progetto universitario · <span lang="en">Privacy</span> · <span lang="en">Cookie</span></p>
+            <a href="#top">Torna su</a>
+        </div>
+    </footer>
+</body>
+</html>
