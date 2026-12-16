@@ -1,0 +1,64 @@
+    <main>
+        <p>[Ambientazione] · [Difficoltà] · [Cilindrata]</p>
+        <h1>[Nome circuito]</h1>
+        <p>[Descrizione del percorso]</p>
+
+        <img src="img/circuiti/[slug].png" alt="Mappa del tracciato [Nome circuito]" />
+
+        <p>
+            <a href="prenota.php?circuit=[slug]">Prenota questo circuito</a>
+            <a href="circuiti.php">Tutti i circuiti</a>
+        </p>
+
+        <dl>
+            <dt>Lunghezza</dt>
+            <dd>[lunghezza] m</dd>
+            <dt>Curve</dt>
+            <dd>[numero curve]</dd>
+            <dt>Difficoltà</dt>
+            <dd>[Difficoltà]</dd>
+            <dt>Record</dt>
+            <dd><time datetime="[durata ISO, es. PT1M2.11S]">[tempo record]</time> di [pilota record]</dd>
+        </dl>
+
+        <section>
+            <h2>Settori del tracciato</h2>
+            <p>Il giro è diviso in [numero settori] settori.</p>
+            <ol>
+                <li>Settore [n]: [tipo di superficie], assetto [assetto], [percentuale]% del giro</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>Tempi migliori</h2>
+            <p id="bestTimesInfo">La classifica è ordinata dal tempo più veloce. Per ogni giro sono indicati posizione, pilota, tempo e data.</p>
+            <table>
+                <caption>Tempi migliori sul giro del circuito [Nome circuito]</caption>
+                <thead>
+                    <tr>
+                        <th scope="col"><abbr title="Posizione">Pos.</abbr></th>
+                        <th scope="col">Pilota</th>
+                        <th scope="col">Tempo</th>
+                        <th scope="col">Data</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Una riga per ogni tempo registrato, generata dal PHP -->
+                    <tr>
+                        <td>[posizione]</td>
+                        <th scope="row">[pilota]</th>
+                        <td><time datetime="[durata ISO]">[tempo]</time></td>
+                        <td><time datetime="[data ISO, es. 2026-11-12]">[data, es. 12/11/2026]</time></td>
+                    </tr>
+                </tbody>
+            </table>
+            <!-- Se non ci sono tempi, il PHP mostra al posto della tabella:
+            <p>Nessun tempo registrato su questo circuito: il primo record può essere il tuo.</p>
+            -->
+        </section>
+
+        <section>
+            <h2>Pronto a battere il record?</h2>
+            <p><a href="prenota.php?circuit=[slug]">Prenota questo circuito</a></p>
+        </section>
+    </main>
