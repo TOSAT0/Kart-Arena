@@ -5,7 +5,7 @@ Progetto per il corso di **Tecnologie Web** — Università degli Studi di Padov
 ## Panoramica
 Applicazione web per il kartodromo tematico **Kart Arena**:
 - **8 circuiti** originali con scheda tecnica, planimetria, settori di guida e classifica tempi.
-- **Telaio KA-01** con 4 assetti automatici (Pista Classica, Antigravità, Subacquea, Deltaplano).
+- **Telaio KA-01** con 4 assetti automatici (Classica, Antigravità, Subacquea, Deltaplano).
 - **Prenotazione sessioni** online con validazione client-side (JS) e server-side (PHP) + gestione conflitti di fascia oraria.
 - **Area pilota** e **Area amministrazione** con operazioni CRUD complete su circuiti e prenotazioni.
 - **Accessibilità WCAG 2.1 AA/AAA**, versione responsive mobile/desktop, cambio tema scuro/chiaro e foglio di stampa dedicato.

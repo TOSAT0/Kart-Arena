@@ -11,7 +11,6 @@ $footerLinks = [
     'prenota.php'     => ['<li><a href="prenota.php">Prenota</a></li>', '<li>Prenota</li>'],
     'mappa-sito.php'  => ['<li><a href="mappa-sito.php">Mappa del sito</a></li>', '<li>Mappa del sito</li>'],
     'area-utente.php' => ['<li><a href="area-utente.php">Area utente</a></li>', '<li>Area utente</li>'],
-    'area-admin.php'  => ['<li><a href="area-admin.php">Area <span lang="en">admin</span></a></li>', '<li>Area <span lang="en">admin</span></li>'],
 ];
 
 if (isset($footerLinks[$current_page])) {
