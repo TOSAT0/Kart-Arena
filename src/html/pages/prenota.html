@@ -1,9 +1,10 @@
     <main>
-        <p class="etichettaSezione">Prenotazione sessione</p>
-        <h1>Prenota la tua sessione in pista</h1>
+        <hgroup>
+            <p class="etichettaSezione">Prenotazione sessione</p>
+            <h1>Prenota la tua sessione in pista</h1>
+        </hgroup>
         <p class="notaForm">Sessioni da 25 minuti, fino a 12 piloti per turno. I campi contrassegnati con * sono obbligatori.</p>
 
-        <!-- Contenitore per messaggi di conferma o errori lato client/server -->
         <div id="messaggioPrenotazione"><!-- [messaggioPrenotazione] --></div>
 
         <form id="formPrenota" action="prenota.php" method="post">
@@ -11,93 +12,46 @@
                 <legend>Scelta del circuito e della data</legend>
 
                 <div class="campoForm">
-                    <label for="circuit">01 · Circuito *</label>
-                    <select id="circuit" name="circuit" required="required">
+                    <label for="circuito">Circuito *</label>
+                    <select id="circuito" name="circuito" required="required">
                         <option value="">Scegli un circuito</option>
-                        <!-- [opzioniCircuiti] Popolate dinamicamente da PHP dal database -->
+                        <!-- [opzioniCircuiti] -->
                     </select>
                 </div>
 
                 <div class="campoForm">
-                    <label for="date">02 · Data della sessione *</label>
-                    <input type="date" id="date" name="date" required="required" />
+                    <label for="data">Data della sessione *</label>
+                    <input type="date" id="data" name="data" min="[oggi]" required="required" />
                 </div>
             </fieldset>
 
             <fieldset>
-                <legend>03 · Fascia oraria *</legend>
-                <p class="hintForm">Turni da 25 minuti ogni mezz'ora nell'orario di apertura (18:00 – 23:00, con 5 minuti di cambio kart tra una gara e l'altra).</p>
-                <!-- PHP aggiorna i posti rimasti (12 - prenotati) e imposta disabled="disabled" con stato "Esaurito" quando i posti sono 0 -->
+                <legend>Fascia oraria *</legend>
+                <p class="hintForm">Turni da 25 minuti ogni mezz'ora nell'orario di apertura (18:00 – 23:00, con 5 minuti di cambio kart tra una gara e l'altra). Scegli circuito e data per vedere i posti liberi.</p>
                 <ul class="listaTurni">
-                    <li>
-                        <input type="radio" id="slot1800" name="slot" value="18:00" required="required" />
-                        <label for="slot1800"><span class="orarioTurno">18:00 – 18:25</span> <span class="statoTurno">12 posti rimasti</span></label>
-                    </li>
-                    <li>
-                        <input type="radio" id="slot1830" name="slot" value="18:30" />
-                        <label for="slot1830"><span class="orarioTurno">18:30 – 18:55</span> <span class="statoTurno">12 posti rimasti</span></label>
-                    </li>
-                    <li>
-                        <input type="radio" id="slot1900" name="slot" value="19:00" />
-                        <label for="slot1900"><span class="orarioTurno">19:00 – 19:25</span> <span class="statoTurno">12 posti rimasti</span></label>
-                    </li>
-                    <li>
-                        <input type="radio" id="slot1930" name="slot" value="19:30" />
-                        <label for="slot1930"><span class="orarioTurno">19:30 – 19:55</span> <span class="statoTurno">12 posti rimasti</span></label>
-                    </li>
-                    <li>
-                        <input type="radio" id="slot2000" name="slot" value="20:00" />
-                        <label for="slot2000"><span class="orarioTurno">20:00 – 20:25</span> <span class="statoTurno">12 posti rimasti</span></label>
-                    </li>
-                    <li>
-                        <input type="radio" id="slot2030" name="slot" value="20:30" />
-                        <label for="slot2030"><span class="orarioTurno">20:30 – 20:55</span> <span class="statoTurno">12 posti rimasti</span></label>
-                    </li>
-                    <li>
-                        <input type="radio" id="slot2100" name="slot" value="21:00" />
-                        <label for="slot2100"><span class="orarioTurno">21:00 – 21:25</span> <span class="statoTurno">12 posti rimasti</span></label>
-                    </li>
-                    <li>
-                        <input type="radio" id="slot2130" name="slot" value="21:30" />
-                        <label for="slot2130"><span class="orarioTurno">21:30 – 21:55</span> <span class="statoTurno">12 posti rimasti</span></label>
-                    </li>
-                    <li>
-                        <input type="radio" id="slot2200" name="slot" value="22:00" />
-                        <label for="slot2200"><span class="orarioTurno">22:00 – 22:25</span> <span class="statoTurno">12 posti rimasti</span></label>
-                    </li>
-                    <li>
-                        <input type="radio" id="slot2230" name="slot" value="22:30" />
-                        <label for="slot2230"><span class="orarioTurno">22:30 – 22:55</span> <span class="statoTurno">12 posti rimasti</span></label>
-                    </li>
+                    <!-- [listaTurni] -->
                 </ul>
             </fieldset>
 
             <fieldset>
-                <legend>Partecipanti e referente</legend>
+                <legend>Partecipanti</legend>
 
                 <div class="campoForm">
-                    <label for="pilots">04 · Numero di piloti *</label>
-                    <input type="number" id="pilots" name="pilots" min="1" max="12" value="1" required="required" />
+                    <label for="piloti">Numero di piloti *</label>
+                    <input type="number" id="piloti" name="piloti" min="1" max="12" required="required" />
                     <p class="hintForm">Da 1 a 12 piloti, 25 € a pilota.</p>
                 </div>
 
                 <div class="campoForm">
-                    <label for="nickname">05 · <span lang="en">Nickname</span> del referente *</label>
-                    <input type="text" id="nickname" name="nickname" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" autocomplete="username" required="required" />
-                    <p class="hintForm">Da 3 a 20 caratteri: lettere, numeri e trattino basso (_).</p>
-                </div>
-
-                <div class="campoForm">
-                    <label for="notes">06 · Note per lo <span lang="en">staff</span> (facoltative)</label>
-                    <textarea id="notes" name="notes" rows="3" maxlength="500"></textarea>
+                    <label for="note">Note per lo <span lang="en">staff</span> (facoltative)</label>
+                    <textarea id="note" name="note" rows="3" maxlength="500"></textarea>
                     <p class="hintForm">Ad esempio: compleanno o richieste particolari.</p>
                 </div>
             </fieldset>
 
-            <p>Totale da saldare al <span lang="en">box</span>: <output for="pilots" name="total">25 €</output></p>
+            <p>Totale da saldare al <span lang="en">box</span>: <output for="piloti" name="totale">0 €</output></p>
             <div class="azioniForm">
                 <button type="submit">Conferma prenotazione</button>
-                <button type="reset">Svuota campi</button>
             </div>
         </form>
     </main>

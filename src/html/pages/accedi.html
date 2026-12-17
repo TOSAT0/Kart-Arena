@@ -1,4 +1,18 @@
     <main>
         <h1>Accedi</h1>
-        <!-- TODO: inserire form di accesso -->
+        <!-- [messaggioAccesso] -->
+
+        <form action="accedi.php" method="post">
+            <div>
+                <label for="username">Nome utente</label>
+                <input type="text" id="username" name="username" value="[username]" autocomplete="username" required="required" />
+            </div>
+            <div>
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" autocomplete="current-password" required="required" />
+            </div>
+            <button type="submit">Accedi</button>
+        </form>
+
+        <p>Non hai un account? <a href="registrati.php">Registrati</a></p>
     </main>
