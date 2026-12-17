@@ -3,6 +3,7 @@
 .env.*
 !.env.example
 src/php/config.local.php
+docker/mariadb/mariadb.env
 
 # File caricati dagli utenti (manteniamo solo la cartella)
 src/uploads/*
