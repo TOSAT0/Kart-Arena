@@ -9,11 +9,9 @@ Rispetto a `PIANO_PROGETTO.md` cambia una cosa: la tabella `tempi_giro` è sosti
 
 ## Decisioni ancora aperte
 
-1. **Il Deltaplano è un tipo di settore?**
-   `circuiti-dati.xlsx` dice di no ("Il deltaplano è un extra e non conta come settore"; tipi di settore: Classica, Antigravità, Classica subacquea, Antigravità subacquea). Il form di `area-admin.html` e `PIANO_PROGETTO.md` lo prevedono invece tra le modalità. Se si segue il file Excel, `settori.modalita` ha 4 valori e Deltaplano va tolto dal form e dal piano.
-2. **`circuiti-dati.xlsx` è nella cartella pubblica del sito** (`src/img/circuiti/`) e contiene la colonna "Nome originale (solo uso interno)", che il file stesso dice di togliere prima di pubblicare. Va spostato fuori da `src/` (ad esempio in `database/`).
-3. **Note della prenotazione:** il piano le dice obbligatorie, il form di `prenota.html` facoltative. Qui si segue il form (`NULL`).
-4. **Funzioni o classi:** le funzioni sotto sono scritte come funzioni semplici. Con la struttura a classi del piano diventano metodi (`CircuitoService::getCircuiti()` …) senza cambiare la sostanza.
+1. **`circuiti-dati.xlsx` è nella cartella pubblica del sito** (`src/img/circuiti/`) e contiene la colonna "Nome originale (solo uso interno)", che il file stesso dice di togliere prima di pubblicare. Va spostato fuori da `src/` (ad esempio in `database/`).
+2. **Note della prenotazione:** il piano le dice obbligatorie, il form di `prenota.html` facoltative. Qui si segue il form (`NULL`).
+3. **Funzioni o classi:** le funzioni sotto sono scritte come funzioni semplici. Con la struttura a classi del piano diventano metodi (`CircuitoService::getCircuiti()` …) senza cambiare la sostanza.
 
 ---
 
@@ -57,7 +55,7 @@ Dati **non salvati** perché ricavabili (salvarli violerebbe la 3NF):
 |---|---|---|
 | `circuito_id` | INT UNSIGNED | FK → `circuiti.id`, ON DELETE CASCADE |
 | `ordine` | TINYINT UNSIGNED | NOT NULL, CHECK 1–3 |
-| `modalita` | ENUM('Classica','Antigravità','Classica subacquea','Antigravità subacquea') | NOT NULL (vedi decisione 1) |
+| `modalita` | ENUM('Classica','Antigravità','Classica subacquea','Antigravità subacquea') | NOT NULL |
 | `percentuale` | TINYINT UNSIGNED | NOT NULL, CHECK 1–100 |
 
 - Chiave primaria: `(circuito_id, ordine)`.

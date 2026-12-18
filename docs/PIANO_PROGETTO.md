@@ -134,7 +134,7 @@ Schema normalizzato in **Terza Forma Normale (3NF)** con chiavi esterne, indici 
 
 1. **`utenti`** (`id`, `username` UNIQUE, `email` UNIQUE, `password_hash` VARCHAR(255), `ruolo` ENUM `'user'|'admin'`, `created_at`)
 2. **`circuiti`** (`id`, `slug` UNIQUE, `nome` UNIQUE, `ambientazione`, `difficolta` ENUM, `cilindrata`, `lunghezza_m` CHECK 300..5000, `curve` CHECK 4..40, `descrizione`, `immagine`, `mappa_svg`, `attivo`)
-3. **`settori_circuito`** (`id`, `circuito_id` FK ON DELETE CASCADE, `ordine` 1..3, `modalita` ENUM `'Classica'|'Antigravità'|'Classica subacquea'|'Antigravità subacquea'|'Deltaplano'`, `percentuale` 5..100, UNIQUE `(circuito_id, ordine)`)
+3. **`settori_circuito`** (`id`, `circuito_id` FK ON DELETE CASCADE, `ordine` 1..3, `modalita` ENUM `'Classica'|'Antigravità'|'Classica subacquea'|'Antigravità subacquea'`, `percentuale` 5..100, UNIQUE `(circuito_id, ordine)`)
 4. **`prenotazioni`** (`id`, `codice` UNIQUE, `utente_id` FK ON DELETE CASCADE, `circuito_id` FK ON DELETE RESTRICT, `data_sessione`, `fascia_oraria`, `num_piloti` CHECK 1..12, `note` TEXT campo libero obbligatorio, `stato` ENUM `'attiva'|'completata'|'annullata'`, `created_at`)
 5. **`tempi_giro`** (`id`, `circuito_id` FK ON DELETE CASCADE, `utente_id` FK ON DELETE CASCADE, `data_gara`, `posizione` 1..12, `tempo_ms` INT UNSIGNED per ordinamento SQL e resa `MM:SS.cc`)
 
