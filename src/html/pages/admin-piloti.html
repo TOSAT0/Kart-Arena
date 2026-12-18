@@ -1,6 +1,6 @@
     <main>
         <div class="intestazioneAdmin">
-            <p class="etichettaSezione">Area <span lang="en">admin</span> · prenotazione <!-- [codicePrenotazione] --></p>
+            <p>Area <span lang="en">admin</span> · prenotazione <!-- [codicePrenotazione] --></p>
             <h1>Assegna i piloti</h1>
             <p class="pageIntro">
                 Scrivi un nome in pista per ogni posto prenotato. Se il pilota ha un <span lang="en">account</span>, collegalo: i suoi tempi verranno salvati nella sua area utente.
@@ -22,7 +22,7 @@
         <!-- Sezione 1: assegnazione nomi, collegamento account e registrazione tempi gara -->
         <section id="assegnazionePiloti">
             <h2>Posti prenotati e tempi gara</h2>
-            <p class="hintForm" id="contatorePosti"><!-- [contatorePosti] -->I campi contrassegnati con * sono obbligatori. Scrivi un nome, uno <span lang="en">username</span> o un codice pilota e premi Invio: se esiste nel database viene collegato l'<span lang="en">account</span>, altrimenti resta “Solo nome”.</p>
+            <p class="hintForm" id="contatorePosti"><!-- [contatorePosti] -->I campi contrassegnati con * sono obbligatori. Per ogni posto scrivi il nome sul tabellone; se il pilota ha un <span lang="en">account</span>, inserisci anche il suo nome utente per collegarlo, altrimenti resta “Solo nome”.</p>
 
             <!-- Unico form POST per salvare tutti i posti e i tempi (zero form annidati, 100% degradabile senza JS) -->
             <form id="formAssegnaPiloti" action="admin-piloti.php" method="post">
@@ -30,7 +30,7 @@
                 <!-- [hiddenCodicePrenotazione] <input type="hidden" name="prenotazione_codice" value="..." /> -->
 
                 <ol class="listaPosti">
-                    <!-- [righePostiPiloti] Generate dinamicamente da PHP (una <li class="rigaPosto"> per posto con UN solo input Pilota * verificato su Invio/blur via verifica-pilota.php, più Posizione 1-12 e Giro veloce mm:ss.cc) -->
+                    <!-- [righePostiPiloti] Generate dinamicamente da PHP (una <li class="rigaPosto"> per posto con Nome sul tabellone * e Nome utente (facoltativo) verificato via verifica-pilota.php, più Posizione 1-12 e Giro veloce mm:ss.cc) -->
                 </ol>
 
                 <div class="azioniForm">
