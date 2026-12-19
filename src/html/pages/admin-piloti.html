@@ -1,36 +1,33 @@
     <main>
-        <div class="intestazioneAdmin">
-            <p class="etichettaSezione">Area <span lang="en">admin</span> · prenotazione <!-- [codicePrenotazione] --></p>
+        <hgroup>
+            <p>Area <span lang="en">admin</span> · prenotazione [codicePrenotazione]</p>
             <h1>Assegna i piloti</h1>
-            <p class="pageIntro">
-                Scrivi un nome in pista per ogni posto prenotato. Se il pilota ha un <span lang="en">account</span>, collegalo: i suoi tempi verranno salvati nella sua area utente.
-            </p>
+        </hgroup>
+
+        <p>Scrivi un nome in pista per ogni posto prenotato. Se il pilota ha un <span lang="en">account</span>, collegalo: i suoi tempi verranno salvati nella sua area utente.</p>
+
+        <div id="messaggioPiloti" role="status">
+            <!-- [messaggioPiloti] -->
         </div>
 
-        <!-- Messaggi di conferma o errore -->
-        <div id="messaggioPiloti"><!-- [messaggioPiloti] --></div>
-
-        <!-- Riepilogo prenotazione + contatori posti (popolati da PHP) -->
         <section id="riepilogoPrenotazione">
             <h2>Riepilogo della prenotazione</h2>
-            <div class="riepilogoSplit">
-                <!-- [riepilogoPrenotazione] Popolato da PHP (<dl class="kv"> con Circuito, Data <time>, Turno, Referente, Posti prenotati, Stato) -->
-                <!-- [kpiPostiPrenotazione] Popolato da PHP (<dl class="tileGrid"> con Posti con nome, Con account, Solo nome) -->
-            </div>
+            <!-- [riepilogoPrenotazione] -->
+            <!-- [kpiPostiPrenotazione] -->
         </section>
 
-        <!-- Sezione 1: assegnazione nomi, collegamento account e registrazione tempi gara -->
         <section id="assegnazionePiloti">
-            <h2>Posti prenotati e tempi gara</h2>
-            <p class="hintForm" id="contatorePosti"><!-- [contatorePosti] -->I campi contrassegnati con * sono obbligatori. Scrivi un nome, uno <span lang="en">username</span> o un codice pilota e premi Invio: se esiste nel database viene collegato l'<span lang="en">account</span>, altrimenti resta “Solo nome”.</p>
+            <header>
+                <h2>Posti prenotati e tempi gara</h2>
+                <p id="contatorePosti"><!-- [contatorePosti] -->I campi contrassegnati con * sono obbligatori. Per ogni posto scrivi il nome sul tabellone; se il pilota ha un <span lang="en">account</span>, inserisci anche il suo nome utente per collegarlo, altrimenti resta “Solo nome”.</p>
+            </header>
 
-            <!-- Unico form POST per salvare tutti i posti e i tempi (zero form annidati, 100% degradabile senza JS) -->
             <form id="formAssegnaPiloti" action="admin-piloti.php" method="post">
                 <input type="hidden" name="azione" value="salva_piloti_sessione" />
-                <!-- [hiddenCodicePrenotazione] <input type="hidden" name="prenotazione_codice" value="..." /> -->
+                <input type="hidden" name="codice" value="[codicePrenotazione]" />
 
                 <ol class="listaPosti">
-                    <!-- [righePostiPiloti] Generate dinamicamente da PHP (una <li class="rigaPosto"> per posto con UN solo input Pilota * verificato su Invio/blur via verifica-pilota.php, più Posizione 1-12 e Giro veloce mm:ss.cc) -->
+                    <!-- [righePostiPiloti] -->
                 </ol>
 
                 <div class="azioniForm">
@@ -40,33 +37,27 @@
                 <p class="hintForm">Lo stato passa automaticamente a “Piloti assegnati” quando ogni posto ha un nome valido.</p>
             </form>
 
-            <!-- Azioni secondarie in form POST separati (niente form annidati!) -->
             <div class="azioniSecondarie">
                 <form action="admin-piloti.php" method="post">
                     <input type="hidden" name="azione" value="segna_non_presentata" />
-                    <!-- [hiddenCodicePrenotazione] -->
+                    <input type="hidden" name="codice" value="[codicePrenotazione]" />
                     <button type="submit" class="btnSecondario">Segna come non presentata</button>
                 </form>
                 <form action="area-admin.php" method="post">
                     <input type="hidden" name="azione" value="elimina_prenotazione" />
-                    <!-- [hiddenCodicePrenotazione] -->
+                    <input type="hidden" name="codice" value="[codicePrenotazione]" />
                     <button type="submit" class="btnElimina">Elimina prenotazione</button>
                 </form>
             </div>
         </section>
 
-        <!-- Sezione 2: spiegazione differenza Account collegato vs Solo nome -->
         <section id="differenzaAccount">
             <h2>Cosa cambia con l'<span lang="en">account</span></h2>
-            <div class="colonneDifferenza">
-                <div>
-                    <h3><span lang="en">Account</span> collegato</h3>
-                    <p>Il giro veloce e la posizione della sessione vengono salvati nel profilo del pilota e compaiono nella sua area utente e nelle statistiche di stagione.</p>
-                </div>
-                <div>
-                    <h3>Solo nome (ospite)</h3>
-                    <p>Il nome serve solo per identificare il pilota sullo schermo di gara durante questa sessione. I tempi non vengono collegati ad alcun profilo.</p>
-                </div>
-            </div>
+            <dl>
+                <dt><span lang="en">Account</span> collegato</dt>
+                <dd>Il giro veloce e la posizione della sessione vengono salvati nel profilo del pilota e compaiono nella sua area utente e nelle statistiche di stagione.</dd>
+                <dt>Solo nome (ospite)</dt>
+                <dd>Il nome serve solo per identificare il pilota sullo schermo di gara durante questa sessione. I tempi non vengono collegati ad alcun profilo.</dd>
+            </dl>
         </section>
     </main>

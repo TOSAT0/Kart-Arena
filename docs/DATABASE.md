@@ -9,11 +9,9 @@ Rispetto a `PIANO_PROGETTO.md` cambia una cosa: la tabella `tempi_giro` è sosti
 
 ## Decisioni ancora aperte
 
-1. **Il Deltaplano è un tipo di settore?**
-   `circuiti-dati.xlsx` dice di no ("Il deltaplano è un extra e non conta come settore"; tipi di settore: Classica, Antigravità, Classica subacquea, Antigravità subacquea). Il form di `area-admin.html` e `PIANO_PROGETTO.md` lo prevedono invece tra le modalità. Se si segue il file Excel, `settori.modalita` ha 4 valori e Deltaplano va tolto dal form e dal piano.
-2. **`circuiti-dati.xlsx` è nella cartella pubblica del sito** (`src/img/circuiti/`) e contiene la colonna "Nome originale (solo uso interno)", che il file stesso dice di togliere prima di pubblicare. Va spostato fuori da `src/` (ad esempio in `database/`).
-3. **Note della prenotazione:** il piano le dice obbligatorie, il form di `prenota.html` facoltative. Qui si segue il form (`NULL`).
-4. **Funzioni o classi:** le funzioni sotto sono scritte come funzioni semplici. Con la struttura a classi del piano diventano metodi (`CircuitoService::getCircuiti()` …) senza cambiare la sostanza.
+1. **`circuiti-dati.xlsx` è nella cartella pubblica del sito** (`src/img/circuiti/`) e contiene la colonna "Nome originale (solo uso interno)", che il file stesso dice di togliere prima di pubblicare. Va spostato fuori da `src/` (ad esempio in `database/`).
+2. **Note della prenotazione:** il piano le dice obbligatorie, il form di `prenota.html` facoltative. Qui si segue il form (`NULL`).
+3. **Funzioni o classi:** le funzioni sotto sono scritte come funzioni semplici. Con la struttura a classi del piano diventano metodi (`CircuitoService::getCircuiti()` …) senza cambiare la sostanza.
 
 ---
 
@@ -24,12 +22,10 @@ Rispetto a `PIANO_PROGETTO.md` cambia una cosa: la tabella `tempi_giro` è sosti
 | Attributo | Tipo | Vincoli | Note |
 |---|---|---|---|
 | `id` | INT UNSIGNED | PK, AUTO_INCREMENT | |
-| `username` | VARCHAR(20) | UNIQUE, NOT NULL | 3–20 caratteri: lettere, numeri e `_` |
+| `username` | VARCHAR(20) | UNIQUE, NOT NULL | 3–20 caratteri: lettere, numeri e `_`; usato anche dallo staff per collegare un pilota a una sessione |
 | `email` | VARCHAR(254) | UNIQUE, NOT NULL | |
 | `password_hash` | VARCHAR(255) | NOT NULL | risultato di `password_hash()`, mai la password in chiaro |
 | `ruolo` | ENUM('user','admin') | NOT NULL, DEFAULT 'user' | |
-| `categoria` | ENUM('50cc','100cc','150cc') | NULL | scelta in registrazione; NULL per l'admin |
-| `codice_pilota` | CHAR(6) | UNIQUE, NOT NULL | da comunicare allo staff per collegare i tempi |
 | `creato_il` | DATETIME | NOT NULL, DEFAULT CURRENT_TIMESTAMP | |
 
 ### 2. `circuiti`
@@ -59,7 +55,7 @@ Dati **non salvati** perché ricavabili (salvarli violerebbe la 3NF):
 |---|---|---|
 | `circuito_id` | INT UNSIGNED | FK → `circuiti.id`, ON DELETE CASCADE |
 | `ordine` | TINYINT UNSIGNED | NOT NULL, CHECK 1–3 |
-| `modalita` | ENUM('Classica','Antigravità','Classica subacquea','Antigravità subacquea') | NOT NULL (vedi decisione 1) |
+| `modalita` | ENUM('Classica','Antigravità','Classica subacquea','Antigravità subacquea') | NOT NULL |
 | `percentuale` | TINYINT UNSIGNED | NOT NULL, CHECK 1–100 |
 
 - Chiave primaria: `(circuito_id, ordine)`.
@@ -130,9 +126,9 @@ Tutte le altre funzioni passano da queste, così i prepared statements sono scri
 | `verificaCredenziali(string $username, string $password): ?array` | accedi (usa `password_verify`) |
 | `esisteUsername(string $username): bool` | registrati |
 | `esisteEmail(string $email): bool` | registrati |
-| `creaUtente(string $username, string $email, string $password, string $categoria): int` | registrati (cripta la password, genera il codice pilota) |
+| `creaUtente(string $username, string $email, string $password): int` | registrati (cripta la password) |
 | `getUtente(int $id): ?array` | area-utente |
-| `cercaPilota(string $testo): ?array` | admin-piloti (cerca per username o codice pilota) |
+| `cercaPilota(string $username): ?array` | admin-piloti (cerca l'account per username) |
 
 ### Circuiti
 

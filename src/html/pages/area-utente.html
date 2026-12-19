@@ -1,68 +1,105 @@
     <main>
-        <div class="intestazioneProfilo">
-            <div>
-                <p class="etichettaSezione">Telemetria personale · <span lang="en">box</span> pilota</p>
-                <h1>Area utente<!-- [nomePilota] --></h1>
-                <p class="codicePilota">Codice pilota: <strong><!-- [codicePilota] --></strong> (comunicalo allo <span lang="en">staff</span> al <span lang="en">box</span> per salvare i tuoi tempi anche quando prenota un amico).</p>
-            </div>
-            <div class="azioniProfilo">
-                <!-- [patentePilota] Es. <p class="badgePatente">Patente: 150<abbr title="centimetri cubici">cc</abbr> <span lang="en">Master</span></p> -->
-            </div>
-        </div>
+        <hgroup>
+            <p>Telemetria personale · <span lang="en">box</span> pilota</p>
+            <h1>Area di [username]</h1>
+        </hgroup>
 
-        <!-- Ancore interne per navigare rapidamente tra le sezioni della pagina -->
-        <nav class="indicePagina">
+        <p>Quando corri in una sessione prenotata da un amico, comunica il tuo nome utente allo <span lang="en">staff</span> al <span lang="en">box</span>: così i tuoi tempi vengono salvati anche qui.</p>
+
+        <nav>
             <ul>
                 <li><a href="#riepilogoPilota">Riepilogo stagione</a></li>
+                <li><a href="#tempiPilota">Gare e tempi</a></li>
                 <li><a href="#prenotazioniAttive">Prenotazioni attive</a></li>
-                <li><a href="#tempiPilota">Sessioni e tempi</a></li>
-                <li><a href="#storicoPrenotazioni">Storico prenotazioni</a></li>
+                <li><a href="#storicoPrenotazioni">Prenotazioni passate</a></li>
             </ul>
         </nav>
 
-        <!-- Messaggi di conferma o errore -->
-        <div id="messaggioUtente"><!-- [messaggioUtente] --></div>
+        <div id="messaggioUtente" role="status">
+            <!-- [messaggioUtente] -->
+        </div>
 
-        <!-- Sezione 1: riepilogo statistiche (generato da PHP) -->
         <section id="riepilogoPilota">
             <h2>Riepilogo stagione</h2>
-            <!-- [riepilogoStatistiche] Popolato dinamicamente da PHP (<dl class="listaStatistiche"> con <dt>/<dd> e <time>) -->
+            <!-- [riepilogoStatistiche] -->
         </section>
 
-        <!-- Sezione 2: prenotazioni attive (tabella generata da PHP) -->
-        <section id="prenotazioniAttive">
-            <div class="testaSezione">
-                <h2>Le tue prenotazioni attive</h2>
-                <a class="btnPrimario" href="prenota.php">Nuova prenotazione</a>
-            </div>
-            <p class="hintForm" id="descrizionePrenotazioniAttive">Elenco delle sessioni prenotate in programma, con possibilità di modifica o annullamento.</p>
-
-            <div class="tabellaWrapper">
-                <!-- [tabellaPrenotazioniAttive] Popolata dinamicamente da PHP (<table> con id, caption, thead, tbody, tfoot, scope, id/headers, data-title, <time> e form POST per Annulla; oppure stato vuoto) -->
-            </div>
-        </section>
-
-        <!-- Sezione 3: tempi sul giro registrati (tabella generata da PHP da partecipanti_sessione WHERE utente_id = ?) -->
         <section id="tempiPilota">
-            <h2>Le tue sessioni e i tuoi tempi</h2>
-            <p class="hintForm" id="descrizioneTempiPilota">Storico delle posizioni finali e dei migliori giri registrati in pista, incluse le gare prenotate da altri piloti in cui è stato collegato il tuo <span lang="en">account</span>.</p>
+            <header>
+                <h2>Le tue gare e i tuoi tempi</h2>
+                <p>Posizioni finali e migliori giri delle gare che hai corso, comprese quelle prenotate da altri piloti in cui è stato collegato il tuo <span lang="en">account</span>.</p>
+            </header>
 
             <div class="tabellaWrapper">
-                <!-- [tabellaTempiPilota] Popolata dinamicamente da PHP (<table> con Data <time>, Circuito, Nome in pista, Posizione, Giro veloce, id, caption, thead, tbody, tfoot, scope, id/headers, data-title; oppure stato vuoto) -->
+                <table>
+                    <caption>Le tue gare: data, circuito, nome in pista, posizione finale e giro più veloce</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Data</th>
+                            <th scope="col">Circuito</th>
+                            <th scope="col">Nome in pista</th>
+                            <th scope="col">Posizione</th>
+                            <th scope="col">Giro veloce</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- [righeTempi] -->
+                    </tbody>
+                </table>
             </div>
-            <!-- [paginazioneTempiPilota] <nav> generata via GET da PHP -->
+            <!-- [paginazioneTempi] -->
         </section>
 
-        <!-- Sezione 4: storico prenotazioni concluse (tabella generata da PHP) -->
-        <section id="storicoPrenotazioni">
-            <div class="testaSezione">
-                <h2>Storico prenotazioni</h2>
-                <a class="btnSecondario" href="circuiti.php">Esplora tutti i circuiti</a>
-            </div>
-            <p class="hintForm" id="descrizioneStorico">Elenco delle sessioni già concluse con collegamento rapido per prenotare nuovamente lo stesso circuito.</p>
+        <section id="prenotazioniAttive">
+            <header>
+                <h2>Le tue prenotazioni attive</h2>
+                <p>Elenco delle sessioni prenotate in programma, con possibilità di annullamento.</p>
+                <a class="btnPrimario" href="prenota.php">Nuova prenotazione</a>
+            </header>
 
             <div class="tabellaWrapper">
-                <!-- [tabellaStoricoPrenotazioni] Popolata dinamicamente da PHP (<table> con id, caption, thead, tbody, tfoot, scope, id/headers, data-title, <time> e link Prenota di nuovo; oppure stato vuoto) -->
+                <table>
+                    <caption>Prenotazioni attive: data, turno, circuito e numero di piloti, con il pulsante per annullare</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Data</th>
+                            <th scope="col">Turno</th>
+                            <th scope="col">Circuito</th>
+                            <th scope="col">Piloti</th>
+                            <th scope="col">Azioni</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- [righePrenotazioniAttive] -->
+                    </tbody>
+                </table>
             </div>
+        </section>
+
+        <section id="storicoPrenotazioni">
+            <header>
+                <h2>Le tue prenotazioni passate</h2>
+                <p>Le sessioni che hai prenotato e che sono già passate, con un collegamento per prenotare di nuovo lo stesso circuito.</p>
+                <a class="btnSecondario" href="circuiti.php">Esplora tutti i circuiti</a>
+            </header>
+
+            <div class="tabellaWrapper">
+                <table>
+                    <caption>Prenotazioni passate: data, circuito, numero di piloti e stato, con il collegamento per prenotare di nuovo</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Data</th>
+                            <th scope="col">Circuito</th>
+                            <th scope="col">Piloti</th>
+                            <th scope="col">Stato</th>
+                            <th scope="col">Azioni</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- [righeStorico] -->
+                    </tbody>
+                </table>
+            </div>
+            <!-- [paginazioneStorico] -->
         </section>
     </main>
