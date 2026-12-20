@@ -18,8 +18,9 @@
 
         <section id="assegnazionePiloti">
             <header>
-                <h2>Posti prenotati e tempi gara</h2>
-                <p id="contatorePosti"><!-- [contatorePosti] -->I campi contrassegnati con * sono obbligatori. Per ogni posto scrivi il nome sul tabellone; se il pilota ha un <span lang="en">account</span>, inserisci anche il suo nome utente per collegarlo, altrimenti resta “Solo nome”.</p>
+                <h2>Posti prenotati</h2>
+                <p id="contatorePosti" role="status">Posti con nome: [postiConNome] di [postiPrenotati] · con <span lang="en">account</span>: [postiConAccount] · solo nome: [postiSoloNome]</p>
+                <p>I campi contrassegnati con * sono obbligatori.</p>
             </header>
 
             <form id="formAssegnaPiloti" action="admin-piloti.php" method="post">
@@ -27,14 +28,32 @@
                 <input type="hidden" name="codice" value="[codicePrenotazione]" />
 
                 <ol class="listaPosti">
-                    <!-- [righePostiPiloti] -->
+                    <li>
+                        <fieldset>
+                            <legend>Posto [numeroPosto]</legend>
+                            <!-- [statoPosto] -->
+
+                            <div class="campoForm">
+                                <label for="nome[numeroPosto]">Nome sul tabellone *</label>
+                                <input type="text" id="nome[numeroPosto]" name="posti[[numeroPosto]][nome]" value="[nomePilota]" maxlength="30" placeholder="Es. Sara M." autocomplete="off" required="required" />
+                                <p class="hintForm">[esitoNome]</p>
+                            </div>
+
+                            <div class="campoForm">
+                                <label for="username[numeroPosto]">Nome utente (facoltativo)</label>
+                                <input type="text" id="username[numeroPosto]" name="posti[[numeroPosto]][username]" value="[usernamePilota]" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" placeholder="Es. DriftRosa" autocomplete="off" />
+                                <button type="button" class="btnSecondario">Verifica</button>
+                                <p class="hintForm" role="status">[esitoUsername]</p>
+                            </div>
+                        </fieldset>
+                    </li>
                 </ol>
 
                 <div class="azioniForm">
-                    <button type="submit">Salva assegnazioni e tempi</button>
+                    <button type="submit">Salva assegnazioni</button>
                     <a class="btnSecondario" href="area-admin.php#gestionePrenotazioni">Torna alle prenotazioni</a>
                 </div>
-                <p class="hintForm">Lo stato passa automaticamente a “Piloti assegnati” quando ogni posto ha un nome valido.</p>
+                <p class="hintForm">Lo stato diventa “Piloti assegnati” appena ogni posto ha un nome valido. I tempi di gara vengono generati automaticamente dalla telemetria al termine del turno.</p>
             </form>
 
             <div class="azioniSecondarie">
@@ -49,15 +68,5 @@
                     <button type="submit" class="btnElimina">Elimina prenotazione</button>
                 </form>
             </div>
-        </section>
-
-        <section id="differenzaAccount">
-            <h2>Cosa cambia con l'<span lang="en">account</span></h2>
-            <dl>
-                <dt><span lang="en">Account</span> collegato</dt>
-                <dd>Il giro veloce e la posizione della sessione vengono salvati nel profilo del pilota e compaiono nella sua area utente e nelle statistiche di stagione.</dd>
-                <dt>Solo nome (ospite)</dt>
-                <dd>Il nome serve solo per identificare il pilota sullo schermo di gara durante questa sessione. I tempi non vengono collegati ad alcun profilo.</dd>
-            </dl>
         </section>
     </main>

@@ -177,6 +177,17 @@ switch ($current_page) {
         );
         break;
 
+    case 'nuovo-circuito.php':
+        $header = str_replace(
+            $bcPlaceholder,
+            $bcPrefix . $bcHomeLink
+                . '<a href="area-admin.php">Area <span lang="en">admin</span></a> &gt; '
+                . '<a href="area-admin.php#circuitiCatalogo">Circuiti</a> &gt; '
+                . 'Nuovo circuito' . $bcSuffix,
+            $header
+        );
+        break;
+
     case 'mappa-sito.php':
         $header = str_replace($bcPlaceholder, $bcPrefix . $bcHomeLink . 'Mappa del sito' . $bcSuffix, $header);
         break;

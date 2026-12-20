@@ -1,7 +1,7 @@
 <?php
 $titolo = 'Assegna piloti · Area admin · Kart Arena';
-$descrizione = 'Assegna i nomi in pista, collega gli account registrati e registra posizione e giro veloce dei partecipanti della prenotazione.';
-$keywords = 'Kart Arena, area admin, assegnazione piloti, tempi gara, gestione prenotazione';
+$descrizione = 'Assegna i nomi in pista e collega gli account registrati ai partecipanti della prenotazione.';
+$keywords = 'Kart Arena, area admin, assegnazione piloti, gestione prenotazione';
 $robots = 'noindex, nofollow';
 
 include __DIR__ . DIRECTORY_SEPARATOR . "php" . DIRECTORY_SEPARATOR . "template" . DIRECTORY_SEPARATOR . "header.php";
