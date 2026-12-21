@@ -1,0 +1,478 @@
+/* ==========================================================================
+   KART ARENA — Foglio di stile per la stampa (Issue #8)
+   Scritto da zero per media="print", senza forzature di priorità.
+   Stile editoriale pulito su foglio A4 bianco, basso consumo d'inchiostro.
+   ========================================================================== */
+
+@page {
+    size: A4;
+    margin: 1.6cm 1.8cm;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    color: #16161a;
+    font-family: "Inter", "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+    line-height: 1.48;
+    text-align: left;
+}
+
+/* Nasconde solo navigazione, controlli interattivi e filtri inutili su carta */
+#navCheck,
+#menuButton,
+#menu,
+#themeToggle,
+#userMenu,
+main > nav,
+#gestionePrenotazioni > form[method="get"],
+button,
+.btnPrimario,
+.btnSecondario,
+.btnElimina,
+.azioniForm,
+.azioniSecondarie,
+.paginazione,
+.visualAuth,
+.kartDecorativo,
+footer nav,
+footer a[href="#top"] {
+    display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Header e breadcrumb
+   -------------------------------------------------------------------------- */
+header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 0.35cm;
+    margin-bottom: 0.45cm;
+    border-bottom: 2pt solid #16161a;
+}
+
+#logo {
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+    font-size: 18pt;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #16161a;
+    text-decoration: none;
+}
+
+#breadcrumb {
+    font-size: 8.5pt;
+    color: #555560;
+    margin-bottom: 0.55cm;
+}
+
+#breadcrumb p {
+    margin: 0;
+}
+
+#breadcrumb a {
+    color: #555560;
+    text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   Titoli e gerarchia editoriale
+   -------------------------------------------------------------------------- */
+main > hgroup {
+    margin-bottom: 0.5cm;
+}
+
+main > hgroup p {
+    margin: 0 0 0.12cm;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #444450;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+    color: #111115;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    break-after: avoid;
+    page-break-after: avoid;
+}
+
+h1 {
+    font-size: 22pt;
+    font-weight: 800;
+    line-height: 1;
+    margin: 0;
+}
+
+main > hgroup::after,
+main > h1::after {
+    content: "";
+    display: block;
+    width: 3.6cm;
+    height: 2pt;
+    margin-top: 0.3cm;
+    background-color: #16161a;
+}
+
+h2 {
+    font-size: 13.5pt;
+    font-weight: 800;
+    margin: 0.65cm 0 0.25cm;
+    padding-bottom: 0.12cm;
+    border-bottom: 1pt solid #222228;
+}
+
+h3 {
+    font-size: 11pt;
+    font-weight: 700;
+    margin: 0.4cm 0 0.15cm;
+}
+
+p {
+    margin: 0 0 0.28cm;
+    orphans: 3;
+    widows: 3;
+}
+
+a {
+    color: #16161a;
+    text-decoration: underline;
+}
+
+/* Mostra gli URL dei link esterni su carta */
+main a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8pt;
+    color: #555560;
+}
+
+/* --------------------------------------------------------------------------
+   Immagini compatte per risparmiare spazio e inchiostro
+   -------------------------------------------------------------------------- */
+img {
+    display: block;
+    max-width: 9.5cm;
+    max-height: 5.5cm;
+    width: auto;
+    height: auto;
+    margin: 0.35cm 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+/* --------------------------------------------------------------------------
+   Sezioni, KPI e liste di definizioni
+   -------------------------------------------------------------------------- */
+section,
+article,
+fieldset {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+section {
+    margin-bottom: 0.6cm;
+}
+
+section > header p {
+    color: #444450;
+    font-size: 9pt;
+    margin-bottom: 0.25cm;
+}
+
+/* KPI affiancati in griglia pulita su foglio */
+#riepilogoPilota dl,
+#gestionePrenotazioni > dl,
+#riepilogoPrenotazione dl {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.45cm;
+    margin: 0.35cm 0 0.5cm;
+}
+
+#riepilogoPilota dl > div,
+#gestionePrenotazioni > dl > div,
+#riepilogoPrenotazione dl > div {
+    display: flex;
+    flex-direction: column-reverse;
+    padding-top: 0.22cm;
+    border-top: 1.5pt solid #16161a;
+}
+
+#riepilogoPilota dt,
+#gestionePrenotazioni > dl dt,
+#riepilogoPrenotazione dt {
+    font-size: 8pt;
+    color: #555560;
+    margin-top: 0.08cm;
+}
+
+#riepilogoPilota dd,
+#gestionePrenotazioni > dl dd,
+#riepilogoPrenotazione dd {
+    margin: 0;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+    font-size: 16pt;
+    font-weight: 800;
+    line-height: 1.05;
+    color: #111115;
+}
+
+dl {
+    margin: 0.3cm 0 0.45cm;
+}
+
+dt {
+    font-weight: 700;
+    margin-top: 0.18cm;
+}
+
+dd {
+    margin: 0 0 0.15cm 0.4cm;
+    color: #33333b;
+}
+
+/* --------------------------------------------------------------------------
+   Form stampabili come modulo cartaceo pulito (prenota, accedi, admin-piloti)
+   -------------------------------------------------------------------------- */
+form fieldset {
+    border: 0.75pt solid #bbbbC4;
+    padding: 0.4cm 0.45cm;
+    margin: 0 0 0.45cm;
+}
+
+form fieldset legend {
+    padding: 0 0.18cm;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+    font-size: 11.5pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #16161a;
+}
+
+.campoForm,
+form[action="accedi.php"] div,
+form[action="registrati.php"] fieldset > div {
+    margin-bottom: 0.3cm;
+}
+
+form label {
+    display: block;
+    font-size: 8.5pt;
+    font-weight: 700;
+    margin-bottom: 0.1cm;
+    color: #222228;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"],
+form input[type="number"],
+form input[type="date"],
+form input[type="search"],
+form select,
+form textarea {
+    width: 100%;
+    padding: 0.16cm 0.22cm;
+    border: 0.5pt solid #888894;
+    border-bottom: 1pt solid #16161a;
+    background-color: #ffffff;
+    color: #16161a;
+    font-family: inherit;
+    font-size: 9.5pt;
+}
+
+#formPrenota fieldset:first-of-type {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4cm;
+}
+
+#formPrenota ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.25cm 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.25cm;
+}
+
+#formPrenota ul li input[type="radio"] {
+    display: none;
+}
+
+#formPrenota ul li label {
+    padding: 0.2cm 0.25cm;
+    border: 0.5pt solid #888894;
+    font-weight: 400;
+}
+
+#formPrenota ul li input[type="radio"]:checked + label {
+    border: 1.5pt solid #16161a;
+    font-weight: 700;
+}
+
+.orarioTurno {
+    display: block;
+    font-weight: 700;
+}
+
+.statoTurno {
+    display: block;
+    font-size: 8pt;
+    color: #555560;
+}
+
+#formPrenota > p {
+    padding-top: 0.3cm;
+    margin-top: 0.4cm;
+    border-top: 1.5pt solid #16161a;
+    font-weight: 700;
+}
+
+#formPrenota output {
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+    font-size: 15pt;
+    font-weight: 800;
+    margin-left: 0.25cm;
+}
+
+.listaPosti {
+    list-style: none;
+    padding: 0;
+    margin: 0.3cm 0;
+}
+
+.listaPosti li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    padding: 0.25cm 0;
+    border-bottom: 0.5pt solid #cccccc;
+}
+
+.listaPosti fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25cm 0.45cm;
+}
+
+.listaPosti legend {
+    padding: 0;
+    margin-bottom: 0.18cm;
+    font-size: 11pt;
+}
+
+.listaPosti fieldset > .statoBadge {
+    grid-column: 1 / -1;
+    font-size: 8.5pt;
+    font-weight: 700;
+}
+
+.hintForm,
+.notaForm {
+    font-size: 8.5pt;
+    color: #555560;
+}
+
+/* --------------------------------------------------------------------------
+   Tabelle ben impaginate su carta
+   -------------------------------------------------------------------------- */
+.tabellaWrapper {
+    margin: 0.3cm 0 0.5cm;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+}
+
+caption {
+    text-align: left;
+    font-size: 8.5pt;
+    font-style: italic;
+    margin-bottom: 0.18cm;
+    color: #444450;
+}
+
+thead {
+    display: table-header-group;
+}
+
+tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+thead th {
+    padding: 0.2cm 0.25cm;
+    font-size: 8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1.5pt solid #16161a;
+    border-top: 0.5pt solid #16161a;
+    text-align: left;
+}
+
+tbody td,
+tbody th {
+    padding: 0.2cm 0.25cm;
+    border-bottom: 0.5pt solid #c8c8d0;
+    text-align: left;
+    vertical-align: top;
+}
+
+/* --------------------------------------------------------------------------
+   Footer compatto a colonne con recapiti
+   -------------------------------------------------------------------------- */
+footer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4cm 1cm;
+    margin-top: 0.9cm;
+    padding-top: 0.35cm;
+    border-top: 1pt solid #16161a;
+    font-size: 8.5pt;
+    color: #33333b;
+}
+
+footer section {
+    margin: 0;
+}
+
+footer h2 {
+    font-size: 9.5pt;
+    border: none;
+    margin: 0 0 0.12cm;
+    padding: 0;
+}
+
+footer address {
+    font-style: normal;
+}
+
+footer > p {
+    grid-column: 1 / -1;
+    margin: 0.2cm 0 0;
+    padding-top: 0.2cm;
+    border-top: 0.5pt solid #cccccc;
+    font-size: 8pt;
+    color: #555560;
+}
