@@ -127,7 +127,7 @@ Tutte le altre funzioni passano da queste, così i prepared statements sono scri
 | `esisteUsername(string $username): bool` | registrati |
 | `esisteEmail(string $email): bool` | registrati |
 | `creaUtente(string $username, string $email, string $password): int` | registrati (cripta la password) |
-| `getUtente(int $id): ?array` | area-utente |
+| `getUtente(int $id): ?array` | area-utente, registrati |
 | `cercaPilota(string $username): ?array` | admin-piloti (cerca l'account per username) |
 
 ### Circuiti
@@ -149,7 +149,8 @@ Tutte le altre funzioni passano da queste, così i prepared statements sono scri
 |---|---|
 | `getPostiOccupati(int $circuitoId, string $data): array` | prenota (turni liberi per il JavaScript) |
 | `creaPrenotazione(int $utenteId, int $circuitoId, string $data, string $turno, int $piloti, ?string $note): string` | prenota (ricontrolla i posti in transazione, restituisce il codice) |
-| `getPrenotazioniUtente(int $utenteId, string $tipo): array` | area-utente (`'attive'` o `'storico'`) |
+| `getPrenotazioniUtente(int $utenteId, string $tipo, int $pagina = 1, int $perPagina = PHP_INT_MAX): array` | area-utente (`'attive'` o `'storico'`, senza quelle annullate; se manca `$perPagina` le restituisce tutte) |
+| `contaPrenotazioniUtente(int $utenteId, string $tipo): int` | area-utente, paginazione |
 | `annullaPrenotazione(string $codice, int $utenteId): bool` | area-utente (solo le proprie e future) |
 | `getPrenotazioniAdmin(array $filtri, int $pagina, int $perPagina): array` | area-admin, tabella con filtri |
 | `contaPrenotazioniAdmin(array $filtri): int` | area-admin, paginazione |
@@ -169,8 +170,9 @@ Tutte le altre funzioni passano da queste, così i prepared statements sono scri
 
 ### Funzioni senza database (usate da tutti)
 
-- Sessione e permessi: `avviaSessione()`, `login(array $utente)`, `logout()`, `utenteCorrente(): ?array`, `richiediLogin()`, `richiediAdmin()`.
-- Conversioni: `statoPrenotazione(array $prenotazione, int $assegnati): string`, `cilindrata(string $difficolta): string`, `formattaTempo(int $ms): string` (62110 → "1:02.11").
+- Sessione e permessi: `avviaSessione()`, `login(array $utente)`, `logout()`, `utenteCorrente(): ?array`, `richiediLogin()`, `richiediAdmin()`, `paginaDopoLogin(): string` (pagina da aprire dopo l'accesso).
+- Formati, in `funzioni/formati.php`: `formattaTempo(int $ms): string` (62110 → "1:02.11"), `formattaData(string $data): string` (data italiana dentro `<time>`), `paginazione(array $parametri, string $nome, int $totalePagine, string $ancora): string` (link alle pagine di un elenco).
+- Da scrivere: `statoPrenotazione(array $prenotazione, int $assegnati): string`, `cilindrata(string $difficolta): string`.
 
 ### Pagine di supporto per il JavaScript (rispondono in JSON)
 
