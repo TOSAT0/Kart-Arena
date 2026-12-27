@@ -1,0 +1,19 @@
+services:
+  db:
+    image: mariadb:11.8
+    container_name: mariadb-karts
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: karts
+      MARIADB_USER: karts
+      MARIADB_PASSWORD: karts
+      MARIADB_ROOT_PASSWORD: rootpass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb_karts_data:/var/lib/mysql
+      - ./db/karts_mariadb.sql:/docker-entrypoint-initdb.d/01-karts.sql:ro
+      - ./db/popolamento_mariadb.sql:/docker-entrypoint-initdb.d/02-popolamento.sql:ro
+
+volumes:
+  mariadb_karts_data:
