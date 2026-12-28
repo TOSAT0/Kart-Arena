@@ -35,7 +35,12 @@ if (!empty($robots)) {
     $header = str_replace("    <!-- <meta-robots> -->\n", '', $header);
 }
 
-$current_page = basename($_SERVER['PHP_SELF']);
+$current_page = $current_page ?? basename($_SERVER['PHP_SELF']);
+
+// Apache mostra le pagine di errore a qualsiasi indirizzo, anche in una sottocartella: con base i link relativi funzionano lo stesso
+if (str_starts_with(basename($_SERVER['PHP_SELF']), 'error-')) {
+    $header = str_replace('<title>', '<base href="' . htmlspecialchars($_SERVER['PHP_SELF'], ENT_QUOTES, 'UTF-8') . '" />' . "\n    " . '<title>', $header);
+}
 
 /* Costruzione dinamica di #userMenu in base allo stato di autenticazione */
 $isAdmin = isset($_SESSION['ruolo']) && $_SESSION['ruolo'] === 'admin';
