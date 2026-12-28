@@ -36,32 +36,31 @@ La parte di P1 è la più leggera perché P1 ha già il database; quella di P4 �
 
 ## Fase 3 — Completamento (29 dicembre – 4 gennaio)
 
-| Persona | Parte | Compito | Issue |
-|---|---|---|---|
-| **P1** | Gestione circuiti | `esisteSlug`, `creaCircuito`, `disattivaCircuito`; `nuovo-circuito.php` con upload di foto e mappa, disattivazione da `area-admin.php` | #13 |
-| **P2** | Server | `.htaccess` con le pagine di errore, **primo caricamento sul server UniPD** (database, permessi, percorsi, upload) | #16, #17 |
-| **P3** | JavaScript | tema chiaro/scuro, controlli dei form prima dell'invio | #14 |
-| **P4** | Home e mappa del sito | contenuto di `index.html`, nuova pagina `mappa-sito.php` | #15 |
+| Persona | Compito |
+|---|---|
+| **P1** | gestione circuiti: `esisteSlug`, `creaCircuito`, `disattivaCircuito`, `nuovo-circuito.php` con upload di foto e mappa, disattivazione da `area-admin.php` |
+| **P2** | `.htaccess` con le pagine di errore; poi primo caricamento sul server UniPD (database, permessi, percorsi, upload) |
+| **P3** | JavaScript: tema chiaro/scuro, controlli dei form prima dell'invio |
+| **P4** | Home (`index.html`) e mappa del sito (`mappa-sito.php`) |
 
-- `.htaccess`, JavaScript, Home e mappa del sito non dipendono da altri: si possono iniziare subito.
-- La gestione dei circuiti richiede il database e la pagina `nuovo-circuito`.
-- Il caricamento sul server si fa quando database, connessione e sessione sono su `main`: `.htaccess`, permessi e percorsi lì si comportano diversamente da Docker.
-- P4 ha la parte più leggera perché nella fase 2 ha la più pesante.
+La gestione dei circuiti richiede il database e la pagina `nuovo-circuito`, il caricamento sul server richiede database, connessione e sessione su `main`. Tutto il resto si può iniziare subito.
+
+La parte di P4 è la più leggera perché nella fase 2 ha la più pesante.
 
 ---
 
 ## Fase 4 — Chiusura (5–10 gennaio)
 
-| Persona | Parte | Compito | Issue |
-|---|---|---|---|
-| **P1** | Relazione e consegna | raccoglie i testi di tutti nella relazione PDF, prepara il pacchetto per Moodle | #21 |
-| **P2** | Prova completa sul server | registrazione → accesso → prenotazione → annullamento; lato admin: assegnazione piloti e gestione circuiti | #20 |
-| **P3** | Validazione | HTML con 0 errori su tutte le pagine, anche quelle riservate | #18 |
-| **P4** | Accessibilità | contrasti nei due temi, testi alternativi, form, prova con lettore di schermo | #19 |
+| Persona | Compito |
+|---|---|
+| **P1** | relazione PDF (raccoglie i testi di tutti) e pacchetto per Moodle |
+| **P2** | prova completa sul server: registrazione → accesso → prenotazione → annullamento; lato admin: assegnazione piloti e gestione circuiti |
+| **P3** | validazione HTML (0 errori) su tutte le pagine, anche quelle riservate |
+| **P4** | accessibilità: contrasti nei due temi, testi alternativi, form, prova con lettore di schermo |
 
-- Chi trova un errore lo segnala a chi ha scritto la pagina, che lo corregge.
-- Ognuno scrive la parte di relazione sul proprio lavoro e la consegna a P1 **entro il 7 gennaio**.
-- Dal 9 gennaio si correggono solo gli errori. Dopo ogni correzione si rivalida la pagina e si ricarica sul server.
+Chi trova un errore lo segnala a chi ha scritto la pagina, che lo corregge. Ognuno scrive la parte di relazione sul proprio lavoro e la consegna a P1 **entro il 7 gennaio**.
+
+Dal 9 gennaio si correggono solo gli errori: dopo ogni correzione si rivalida la pagina e si ricarica sul server.
 
 ---
 
