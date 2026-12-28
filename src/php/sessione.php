@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/errori.php';
+
 // Avvia la sessione, se non è già attiva
 // Il nome del cookie è diverso da quello predefinito perché sul server UniPD ci sono anche i siti degli altri gruppi
 function avviaSessione(): void {

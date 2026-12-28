@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/errori.php';
+
 // Apre la connessione alla prima chiamata e poi riusa sempre la stessa
 function db(): mysqli {
     static $connessione = null;

@@ -2,7 +2,7 @@
 $footerPath = realpath(__DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . 'html' . DIRECTORY_SEPARATOR . 'template' . DIRECTORY_SEPARATOR . 'footer.html');
 $footer = file_get_contents($footerPath);
 
-$current_page = basename($_SERVER['PHP_SELF']);
+$current_page = $current_page ?? basename($_SERVER['PHP_SELF']);
 
 /* Rimuove eventuali link circolari alla pagina corrente nel footer */
 $footerLinks = [
