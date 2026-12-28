@@ -3,7 +3,7 @@
 Tabelle e funzioni ricavate da quello che mostrano le pagine (`src/html/pages/`), dai form e da `circuiti-dati.xlsx`.
 Database: **MariaDB 11.8**, codifica `utf8mb4`, schema in **3NF**.
 
-Rispetto a `PIANO_PROGETTO.md` cambia una cosa: la tabella `tempi_giro` è sostituita da `partecipanti`, perché `admin-piloti` assegna un nome a ogni posto della prenotazione (anche a ospiti senza account) e `area-utente` mostra il "nome in pista" e le gare prenotate da altri.
+Rispetto a `PIANO_PROGETTO.md` cambia una cosa: la tabella `tempi_giro` è sostituita da `partecipazioni`, perché `admin-piloti` assegna un nome a ogni posto della prenotazione (anche a ospiti senza account) e `area-utente` mostra il "nome in pista" e le gare prenotate da altri.
 
 ---
 
@@ -82,7 +82,7 @@ Dati **non salvati** perché ricavabili (salvarli violerebbe la 3NF):
 - Massimo 12 piloti per turno sullo stesso circuito: lo controlla il PHP al momento della prenotazione.
 - Chiusura il lunedì e date passate: controllo nel PHP.
 
-### 5. `partecipanti`
+### 5. `partecipazioni`
 
 | Attributo | Tipo | Vincoli | Note |
 |---|---|---|---|
@@ -96,7 +96,7 @@ Dati **non salvati** perché ricavabili (salvarli violerebbe la 3NF):
 
 Da questa tabella si ricavano: classifica e record di `info-circuito`, tempi e statistiche di `area-utente`, contatori "posti con nome / con account / solo nome" di `admin-piloti`.
 
-### Dati iniziali (`sql/data.sql`)
+### Dati iniziali (`sql/2-data.sql`)
 
 - Utenti di prova: `user`/`user`, `admin`/`admin`, `rookie`/`rookie` (password salvate con `password_hash`).
 - Gli 8 circuiti e i 18 settori di `circuiti-dati.xlsx`.
@@ -127,7 +127,7 @@ Tutte le altre funzioni passano da queste, così i prepared statements sono scri
 | `esisteUsername(string $username): bool` | registrati |
 | `esisteEmail(string $email): bool` | registrati |
 | `creaUtente(string $username, string $email, string $password): int` | registrati (cripta la password) |
-| `getUtente(int $id): ?array` | area-utente |
+| `getUtente(int $id): ?array` | area-utente, registrati |
 | `cercaPilota(string $username): ?array` | admin-piloti (cerca l'account per username) |
 
 ### Circuiti
@@ -149,7 +149,8 @@ Tutte le altre funzioni passano da queste, così i prepared statements sono scri
 |---|---|
 | `getPostiOccupati(int $circuitoId, string $data): array` | prenota (turni liberi per il JavaScript) |
 | `creaPrenotazione(int $utenteId, int $circuitoId, string $data, string $turno, int $piloti, ?string $note): string` | prenota (ricontrolla i posti in transazione, restituisce il codice) |
-| `getPrenotazioniUtente(int $utenteId, string $tipo): array` | area-utente (`'attive'` o `'storico'`) |
+| `getPrenotazioniUtente(int $utenteId, string $tipo, int $pagina = 1, int $perPagina = PHP_INT_MAX): array` | area-utente (`'attive'` o `'storico'`, senza quelle annullate; se manca `$perPagina` le restituisce tutte) |
+| `contaPrenotazioniUtente(int $utenteId, string $tipo): int` | area-utente, paginazione |
 | `annullaPrenotazione(string $codice, int $utenteId): bool` | area-utente (solo le proprie e future) |
 | `getPrenotazioniAdmin(array $filtri, int $pagina, int $perPagina): array` | area-admin, tabella con filtri |
 | `contaPrenotazioniAdmin(array $filtri): int` | area-admin, paginazione |
@@ -169,8 +170,9 @@ Tutte le altre funzioni passano da queste, così i prepared statements sono scri
 
 ### Funzioni senza database (usate da tutti)
 
-- Sessione e permessi: `avviaSessione()`, `login(array $utente)`, `logout()`, `utenteCorrente(): ?array`, `richiediLogin()`, `richiediAdmin()`.
-- Conversioni: `statoPrenotazione(array $prenotazione, int $assegnati): string`, `cilindrata(string $difficolta): string`, `formattaTempo(int $ms): string` (62110 → "1:02.11").
+- Sessione e permessi: `avviaSessione()`, `login(array $utente)`, `logout()`, `utenteCorrente(): ?array`, `richiediLogin()`, `richiediAdmin()`, `paginaDopoLogin(): string` (pagina da aprire dopo l'accesso).
+- Formati, in `funzioni/formati.php`: `formattaTempo(int $ms): string` (62110 → "1:02.11"), `formattaData(string $data): string` (data italiana dentro `<time>`), `paginazione(array $parametri, string $nome, int $totalePagine, string $ancora): string` (link alle pagine di un elenco).
+- Da scrivere: `statoPrenotazione(array $prenotazione, int $assegnati): string`, `cilindrata(string $difficolta): string`.
 
 ### Pagine di supporto per il JavaScript (rispondono in JSON)
 
