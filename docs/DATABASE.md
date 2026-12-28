@@ -3,7 +3,7 @@
 Tabelle e funzioni ricavate da quello che mostrano le pagine (`src/html/pages/`), dai form e da `circuiti-dati.xlsx`.
 Database: **MariaDB 11.8**, codifica `utf8mb4`, schema in **3NF**.
 
-Rispetto a `PIANO_PROGETTO.md` cambia una cosa: la tabella `tempi_giro` è sostituita da `partecipanti`, perché `admin-piloti` assegna un nome a ogni posto della prenotazione (anche a ospiti senza account) e `area-utente` mostra il "nome in pista" e le gare prenotate da altri.
+Rispetto a `PIANO_PROGETTO.md` cambia una cosa: la tabella `tempi_giro` è sostituita da `partecipazioni`, perché `admin-piloti` assegna un nome a ogni posto della prenotazione (anche a ospiti senza account) e `area-utente` mostra il "nome in pista" e le gare prenotate da altri.
 
 ---
 
@@ -82,7 +82,7 @@ Dati **non salvati** perché ricavabili (salvarli violerebbe la 3NF):
 - Massimo 12 piloti per turno sullo stesso circuito: lo controlla il PHP al momento della prenotazione.
 - Chiusura il lunedì e date passate: controllo nel PHP.
 
-### 5. `partecipanti`
+### 5. `partecipazioni`
 
 | Attributo | Tipo | Vincoli | Note |
 |---|---|---|---|
@@ -96,7 +96,7 @@ Dati **non salvati** perché ricavabili (salvarli violerebbe la 3NF):
 
 Da questa tabella si ricavano: classifica e record di `info-circuito`, tempi e statistiche di `area-utente`, contatori "posti con nome / con account / solo nome" di `admin-piloti`.
 
-### Dati iniziali (`sql/data.sql`)
+### Dati iniziali (`sql/2-data.sql`)
 
 - Utenti di prova: `user`/`user`, `admin`/`admin`, `rookie`/`rookie` (password salvate con `password_hash`).
 - Gli 8 circuiti e i 18 settori di `circuiti-dati.xlsx`.

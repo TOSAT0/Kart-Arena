@@ -84,7 +84,7 @@ function annullaPrenotazione(string $codice, int $utenteId): bool {
 function getTempiUtente(int $utenteId, int $pagina, int $perPagina): array {
     return dbSelect(
         "SELECT p.data_sessione, c.nome AS circuito, pa.nome_in_pista, pa.posizione, pa.giro_veloce_ms
-         FROM partecipanti pa
+         FROM partecipazioni pa
          JOIN prenotazioni p ON p.id = pa.prenotazione_id
          JOIN circuiti c ON c.id = p.circuito_id
          WHERE pa.utente_id = ? AND p.stato = 'attiva' AND TIMESTAMP(p.data_sessione, p.turno) <= NOW()
@@ -102,7 +102,7 @@ function getStatisticheUtente(int $utenteId): array {
                 COUNT(IF(pa.posizione = 1, 1, NULL)) AS vittorie,
                 COUNT(IF(pa.posizione <= 3, 1, NULL)) AS podi,
                 MIN(pa.giro_veloce_ms) AS giro_veloce_ms
-         FROM partecipanti pa
+         FROM partecipazioni pa
          JOIN prenotazioni p ON p.id = pa.prenotazione_id
          WHERE pa.utente_id = ? AND p.stato = 'attiva' AND TIMESTAMP(p.data_sessione, p.turno) <= NOW()",
         'i',
