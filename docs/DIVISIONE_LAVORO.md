@@ -36,20 +36,32 @@ La parte di P1 è la più leggera perché P1 ha già il database; quella di P4 �
 
 ## Fase 3 — Completamento (29 dicembre – 4 gennaio)
 
-- Gestione circuiti in `area-admin.php` con upload delle immagini: `esisteSlug`, `creaCircuito`, `disattivaCircuito` (P1).
-- Resto del JavaScript: tema chiaro/scuro, controlli dei form.
-- Home (`index.html`) e mappa del sito (`mappa-sito.php`).
-- `.htaccess` con le pagine di errore.
-- **Primo caricamento sul server UniPD**: `.htaccess`, permessi e percorsi lì si comportano diversamente da Docker.
+| Persona | Parte | Compito | Issue |
+|---|---|---|---|
+| **P1** | Gestione circuiti | `esisteSlug`, `creaCircuito`, `disattivaCircuito`; `nuovo-circuito.php` con upload di foto e mappa, disattivazione da `area-admin.php` | #13 |
+| **P2** | Server | `.htaccess` con le pagine di errore, **primo caricamento sul server UniPD** (database, permessi, percorsi, upload) | #16, #17 |
+| **P3** | JavaScript | tema chiaro/scuro, controlli dei form prima dell'invio | #14 |
+| **P4** | Home e mappa del sito | contenuto di `index.html`, nuova pagina `mappa-sito.php` | #15 |
+
+- `.htaccess`, JavaScript, Home e mappa del sito non dipendono da altri: si possono iniziare subito.
+- La gestione dei circuiti richiede il database e la pagina `nuovo-circuito`.
+- Il caricamento sul server si fa quando database, connessione e sessione sono su `main`: `.htaccess`, permessi e percorsi lì si comportano diversamente da Docker.
+- P4 ha la parte più leggera perché nella fase 2 ha la più pesante.
 
 ---
 
 ## Fase 4 — Chiusura (5–10 gennaio)
 
-- Validazione HTML (0 errori) su tutte le pagine, anche quelle riservate.
-- Controllo accessibilità e prova con lettore di schermo.
-- Prova di tutto il percorso: registrazione → accesso → prenotazione → annullamento; lato admin: assegnazione piloti e tempi, gestione circuiti.
-- Relazione PDF e pacchetto per Moodle.
+| Persona | Parte | Compito | Issue |
+|---|---|---|---|
+| **P1** | Relazione e consegna | raccoglie i testi di tutti nella relazione PDF, prepara il pacchetto per Moodle | #21 |
+| **P2** | Prova completa sul server | registrazione → accesso → prenotazione → annullamento; lato admin: assegnazione piloti e gestione circuiti | #20 |
+| **P3** | Validazione | HTML con 0 errori su tutte le pagine, anche quelle riservate | #18 |
+| **P4** | Accessibilità | contrasti nei due temi, testi alternativi, form, prova con lettore di schermo | #19 |
+
+- Chi trova un errore lo segnala a chi ha scritto la pagina, che lo corregge.
+- Ognuno scrive la parte di relazione sul proprio lavoro e la consegna a P1 **entro il 7 gennaio**.
+- Dal 9 gennaio si correggono solo gli errori. Dopo ogni correzione si rivalida la pagina e si ricarica sul server.
 
 ---
 
