@@ -1,0 +1,1499 @@
+/* ==========================================================================
+   KART ARENA — CSS Form e Aree Riservate (Issue #8)
+   Design fedele a design.html (tema scuro di default + [data-theme="light"])
+   scritto secondo le convenzioni del corso (variabili CSS, :visited, focus,
+   classi JS .errorSuggestion / .default-text, nessuna forzatura di priorità).
+   ========================================================================== */
+
+/*
+===================
+VARIABILI TEMA (fallback se non ancora caricate dal foglio base)
+===================
+*/
+:root {
+	color-scheme: dark;
+	--bg: #101013;
+	--surface: #19191d;
+	--surface-2: #212126;
+	--border: #2d2d33;
+	--border-mid: #3f3f47;
+	--border-strong: #7a7a85;
+
+	--fg: #f3f3f1;
+	--fg-muted: #c1c1c8;
+	--fg-subtle: #a6a6b0;
+	--tri-mid: #f3f3f1;
+
+	--red: #d90a1c;
+	--red-hover: #b30817;
+	--red-bright: #ee2b3b;
+	--on-red: #ffffff;
+
+	--blue: #0a52bc;
+	--blue-light: #7db0ff;
+	--blue-soft: #a8caff;
+	--on-blue: #ffffff;
+
+	--yellow: #fccf3e;
+	--on-yellow: #101013;
+
+	--ok: #146c5c;
+	--warn: #9a5b00;
+	--wait: #eec65c;
+	--err: #ff9393;
+	--visited: #cfb8ff;
+	--feedback-bg: rgba(10, 82, 188, 0.24);
+}
+
+[data-theme="light"] {
+	color-scheme: light;
+	--bg: #f4f3ef;
+	--surface: #e9e7e0;
+	--surface-2: #faf9f6;
+	--border: #cfccc3;
+	--border-mid: #b3afa4;
+	--border-strong: #6d6f7a;
+
+	--fg: #1a1c22;
+	--fg-muted: #3d414d;
+	--fg-subtle: #4c5160;
+	--tri-mid: #1a1c22;
+
+	--red: #c40a1a;
+	--red-hover: #a00815;
+	--red-bright: #c40a1a;
+	--on-red: #faf9f6;
+
+	--blue: #0b4db0;
+	--blue-light: #0b4db0;
+	--blue-soft: #0b4db0;
+	--on-blue: #faf9f6;
+
+	--yellow: #fccf3e;
+	--on-yellow: #1a1c22;
+
+	--ok: #146c5c;
+	--warn: #8a5200;
+	--wait: #8a6400;
+	--err: #a80c19;
+	--visited: #5b2ea6;
+	--feedback-bg: rgba(11, 77, 176, 0.12);
+}
+
+/*
+===================
+INTESTAZIONI PAGINA (<hgroup>, <h1>, barretta tricolore)
+===================
+*/
+main > hgroup {
+	margin-bottom: 1.4em;
+}
+
+main > hgroup p {
+	margin: 0 0 0.5em;
+	font-size: 0.78em;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--blue-light);
+}
+
+main > hgroup h1,
+.colonnaAuth > h1,
+main > h1 {
+	font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+	font-size: clamp(2.75rem, 5.4vw, 4.4rem);
+	font-weight: 800;
+	line-height: 0.94;
+	letter-spacing: 0.01em;
+	text-transform: uppercase;
+	color: var(--fg);
+	margin: 0;
+}
+
+main > hgroup::after,
+.colonnaAuth > h1::after,
+main > h1::after {
+	content: "";
+	display: block;
+	width: 9.4rem;
+	height: 5px;
+	margin-top: 1.15rem;
+	background: linear-gradient(
+		90deg,
+		var(--red-bright) 0 33.33%,
+		var(--tri-mid) 33.33% 66.66%,
+		var(--blue) 66.66% 100%
+	);
+}
+
+main > p {
+	max-width: 66ch;
+	color: var(--fg-muted);
+}
+
+main p a:link {
+	color: var(--blue-light);
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+main p a:visited {
+	color: var(--visited);
+}
+
+main p a:hover {
+	color: var(--fg);
+}
+
+/*
+===================
+MESSAGGI DI STATO E VALIDAZIONE
+===================
+*/
+#messaggioPrenotazione,
+#messaggioUtente,
+#messaggioAdmin,
+#messaggioPiloti,
+#messaggioCircuito {
+	margin: 1.25em 0;
+}
+
+#messaggioPrenotazione:empty,
+#messaggioUtente:empty,
+#messaggioAdmin:empty,
+#messaggioPiloti:empty,
+#messaggioCircuito:empty {
+	display: none;
+}
+
+.messaggioSuccesso,
+.messaggioErrore,
+.messaggioInfo {
+	padding: 0.9em 1.2em;
+	border: 1px solid var(--border-mid);
+	border-left: 4px solid var(--blue-light);
+	border-radius: 2px;
+	background-color: var(--feedback-bg);
+	color: var(--fg);
+	font-size: 0.95em;
+	line-height: 1.5;
+}
+
+.messaggioSuccesso {
+	border-left-color: var(--ok);
+}
+
+.messaggioErrore {
+	border-left-color: var(--red-bright);
+	background-color: var(--surface);
+	color: var(--err);
+	font-weight: 600;
+}
+
+/* Suggerimento ed errore su riga propria: evita salti di impaginazione */
+.default-text,
+.errorSuggestion,
+.testoErroreCampo {
+	display: block;
+	font-size: 0.85em;
+	min-height: 1.4em;
+	margin-top: 0.35em;
+}
+
+.default-text {
+	color: var(--fg-subtle);
+}
+
+.errorSuggestion,
+.testoErroreCampo {
+	color: var(--err);
+	font-weight: 600;
+}
+
+/*
+===================
+PULSANTI E LINK-PULSANTI
+===================
+*/
+button[type="submit"],
+.btnPrimario,
+.btnSecondario,
+.btnElimina {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5em;
+	padding: 0.78em 1.5em;
+	border-radius: 2px;
+	font-family: inherit;
+	font-size: 0.94em;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+	border: 2px solid transparent;
+	transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+button[type="submit"]:not(.btnSecondario):not(.btnElimina),
+.btnPrimario {
+	background-color: var(--red);
+	border-color: var(--red);
+	color: var(--on-red);
+}
+
+button[type="submit"]:not(.btnSecondario):not(.btnElimina):hover,
+.btnPrimario:hover {
+	background-color: var(--red-hover);
+	border-color: var(--red-hover);
+}
+
+.btnPrimario:visited {
+	background-color: var(--red-hover);
+	border-color: var(--visited);
+	color: var(--on-red);
+}
+
+button[type="submit"].btnSecondario,
+button[type="submit"].btnElimina,
+.btnSecondario,
+.btnElimina {
+	background-color: transparent;
+	border-color: var(--fg);
+	color: var(--fg);
+}
+
+button[type="submit"].btnSecondario:hover,
+button[type="submit"].btnElimina:hover,
+.btnSecondario:hover,
+.btnElimina:hover {
+	background-color: var(--fg);
+	color: var(--bg);
+}
+
+.btnSecondario:visited {
+	color: var(--visited);
+	border-color: var(--visited);
+}
+
+.btnSecondario:visited:hover {
+	background-color: var(--visited);
+	color: var(--bg);
+}
+
+button:focus-visible,
+.btnPrimario:focus-visible,
+.btnSecondario:focus-visible,
+.btnElimina:focus-visible {
+	outline: 3px solid var(--blue-light);
+	outline-offset: 2px;
+}
+
+/*
+===================
+FORM — STILE GENERALE (design.html)
+===================
+*/
+.notaForm {
+	margin: 0 0 1.5em;
+	color: var(--fg-muted);
+	font-size: 0.95em;
+}
+
+.hintForm,
+form div > p {
+	margin: 0.4em 0 0;
+	font-size: 0.82em;
+	color: var(--fg-subtle);
+	line-height: 1.45;
+}
+
+.campoForm,
+form[action="accedi.php"] div,
+form[action="registrati.php"] fieldset > div {
+	display: flex;
+	flex-direction: column;
+	gap: 0.45em;
+	margin-bottom: 1.25em;
+}
+
+.campoForm:last-child,
+form[action="accedi.php"] div:last-of-type,
+form[action="registrati.php"] fieldset > div:last-of-type {
+	margin-bottom: 0;
+}
+
+form label {
+	display: block;
+	font-weight: 600;
+	font-size: 0.9em;
+	color: var(--fg);
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"],
+form input[type="number"],
+form input[type="date"],
+form input[type="search"],
+form select,
+form textarea {
+	width: 100%;
+	padding: 0.78em 0.95em;
+	border: 1px solid var(--border-mid);
+	border-bottom: 2px solid var(--fg);
+	border-radius: 2px;
+	background-color: var(--surface);
+	color: var(--fg);
+	font-family: inherit;
+	font-size: 0.95em;
+	line-height: 1.4;
+	box-sizing: border-box;
+	transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+form input::placeholder,
+form textarea::placeholder {
+	color: var(--fg-subtle);
+}
+
+form input:hover,
+form select:hover,
+form textarea:hover {
+	border-color: var(--blue-light);
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+	outline: 3px solid var(--blue-light);
+	outline-offset: 1px;
+	border-color: var(--blue-light);
+}
+
+form input[aria-invalid="true"],
+form select[aria-invalid="true"],
+form textarea[aria-invalid="true"],
+.campoErrore {
+	border-color: var(--err);
+	border-bottom-color: var(--err);
+}
+
+form input:disabled,
+form select:disabled,
+form textarea:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+form textarea {
+	resize: vertical;
+	min-height: 6em;
+}
+
+form input[type="file"] {
+	width: 100%;
+	padding: 1em;
+	border: 2px dashed var(--border-strong);
+	border-radius: 2px;
+	background-color: transparent;
+	color: var(--fg-muted);
+	font-family: inherit;
+	font-size: 0.9em;
+	cursor: pointer;
+}
+
+form input[type="file"]::file-selector-button {
+	margin-right: 0.9em;
+	padding: 0.5em 0.9em;
+	border: 2px solid var(--fg);
+	border-radius: 2px;
+	background-color: transparent;
+	color: var(--fg);
+	font-family: inherit;
+	font-size: 0.85em;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+form input[type="file"]::file-selector-button:hover {
+	background-color: var(--fg);
+	color: var(--bg);
+}
+
+.azioniForm {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.8em;
+	margin-top: 1.25em;
+}
+
+/*
+===================
+ACCEDI E REGISTRATI (2 colonne su desktop con kart decorativo a destra)
+===================
+*/
+.layoutAuth {
+	display: grid;
+	grid-template-columns: minmax(0, 30em) minmax(0, 1fr);
+	gap: 4rem;
+	align-items: center;
+	padding: 1rem 0 2rem;
+}
+
+.visualAuth {
+	position: relative;
+	padding: 2.25rem 1rem 1.25rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	isolation: isolate;
+}
+
+.visualAuth::before {
+	content: "";
+	position: absolute;
+	inset: 10% 4% 12%;
+	z-index: -2;
+	border-radius: 50%;
+	background: radial-gradient(
+		ellipse at center,
+		rgba(230, 0, 18, 0.18) 0%,
+		rgba(45, 114, 217, 0.10) 45%,
+		transparent 72%
+	);
+	pointer-events: none;
+}
+
+.visualStart::before {
+	background: radial-gradient(
+		ellipse at center,
+		rgba(45, 114, 217, 0.24) 0%,
+		rgba(0, 180, 216, 0.12) 45%,
+		transparent 72%
+	);
+}
+
+/* Scritta decorativa "BOX" / "START" in solo CSS (non letta dagli screen reader) */
+.visualBox::after {
+	content: "BOX" / "";
+	position: absolute;
+	top: 1.6rem;
+	right: 0.25rem;
+	z-index: -1;
+	font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+	font-size: clamp(4.75rem, 10vw, 9.2rem);
+	font-weight: 800;
+	line-height: 0.85;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+	color: transparent;
+	-webkit-text-stroke: 1.5px var(--border-strong);
+	opacity: 0.55;
+	pointer-events: none;
+}
+
+.visualStart::after {
+	content: "START" / "";
+	position: absolute;
+	top: 0;
+	right: 0.25rem;
+	z-index: -1;
+	font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+	font-size: clamp(4.75rem, 10vw, 9.2rem);
+	font-weight: 800;
+	line-height: 0.85;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+	color: transparent;
+	-webkit-text-stroke: 1.5px var(--border-strong);
+	opacity: 0.55;
+	pointer-events: none;
+}
+
+.kartDecorativo {
+	width: 100%;
+	max-width: 36rem;
+	height: auto;
+	display: block;
+	filter: drop-shadow(0 28px 34px rgba(0, 0, 0, 0.52));
+}
+
+.kartAccedi {
+	transform: scaleX(-1);
+}
+
+[data-theme="light"] .kartDecorativo {
+	filter: drop-shadow(0 20px 26px rgba(15, 23, 42, 0.22));
+}
+
+form[action="accedi.php"],
+form[action="registrati.php"] {
+	max-width: 30em;
+	margin: 1.75em 0 0;
+	padding: 0;
+	background-color: transparent;
+	border: 0;
+}
+
+form[action="registrati.php"] fieldset {
+	border: 0;
+	padding: 0;
+	margin: 0;
+}
+
+form[action="registrati.php"] fieldset > legend {
+	font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+	font-size: 1.35em;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--blue-light);
+	padding: 0;
+	margin-bottom: 1em;
+}
+
+form[action="accedi.php"] button[type="submit"],
+form[action="registrati.php"] button[type="submit"] {
+	width: 100%;
+	margin-top: 0.85em;
+}
+
+form[action="accedi.php"] + p,
+form[action="registrati.php"] + p {
+	max-width: 30em;
+	margin: 1.65em 0 0;
+	padding-top: 1.35em;
+	border-top: 1px solid var(--border);
+	font-size: 0.94em;
+	color: var(--fg-muted);
+}
+
+/*
+===================
+FORM PRENOTA (banda diagonale, zero box, righe turni piatte — design.html)
+===================
+*/
+#formPrenota {
+	display: grid;
+	grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+	grid-template-areas:
+		"step1 slots"
+		"step3 slots"
+		"summary actions";
+	gap: 1.75rem 2.5rem;
+	align-items: start;
+	background-color: var(--surface);
+	padding: 4.25em 2.5em 4.5em;
+	margin: 1.5em -2.5em 0;
+	clip-path: polygon(0 36px, 100% 0, 100% calc(100% - 36px), 0 100%);
+}
+
+#formPrenota fieldset {
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	background-color: transparent;
+	padding: 0;
+	margin: 0;
+	min-width: 0;
+}
+
+#formPrenota fieldset > legend {
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+	float: none;
+	border: 0;
+	border-top: 3px solid var(--blue-light);
+	background-color: transparent;
+	padding: 0.85em 0 0;
+	margin: 0 0 1.1em;
+	font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+	font-size: 1.38em;
+	font-weight: 800;
+	line-height: 1.15;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--fg);
+}
+
+#formPrenota fieldset:nth-of-type(1) {
+	grid-area: step1;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.15em 1.4em;
+}
+
+#formPrenota fieldset:nth-of-type(1) > legend {
+	grid-column: 1 / -1;
+}
+
+#formPrenota fieldset:nth-of-type(1) .campoForm {
+	margin-bottom: 0;
+}
+
+#formPrenota fieldset:nth-of-type(2) {
+	grid-area: slots;
+	align-self: stretch;
+	display: flex;
+	flex-direction: column;
+}
+
+#formPrenota fieldset:nth-of-type(2) > legend {
+	border-top-color: var(--red-bright);
+}
+
+#formPrenota fieldset:nth-of-type(3) {
+	grid-area: step3;
+}
+
+#formPrenota fieldset:nth-of-type(3) > legend {
+	border-top-color: var(--tri-mid);
+}
+
+#formPrenota input,
+#formPrenota select,
+#formPrenota textarea {
+	border-radius: 0;
+	background-color: var(--bg);
+}
+
+/* Lista verticale turni — righe piatte con separatore inferiore (design.html) */
+#formPrenota ul {
+	list-style: none;
+	margin: 0.75em 0 0;
+	padding: 0 6px 0 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+	max-height: 29em;
+	overflow-y: auto;
+	scrollbar-width: thin;
+	scrollbar-color: var(--border-strong) transparent;
+}
+
+#formPrenota ul li {
+	position: relative;
+}
+
+#formPrenota ul input[type="radio"] {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+#formPrenota ul label {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.9em;
+	margin: 0;
+	padding: 0.7em 0;
+	border: 0;
+	border-bottom: 1px solid var(--border-mid);
+	border-radius: 0;
+	background-color: transparent;
+	cursor: pointer;
+	min-height: 3em;
+	transition: border-color 0.15s ease, padding-left 0.12s ease;
+}
+
+#formPrenota ul label:hover {
+	border-bottom-color: var(--blue-light);
+}
+
+.orarioTurno {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.65em;
+	font-size: 0.98em;
+	font-weight: 600;
+	color: var(--fg);
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.02em;
+}
+
+.orarioTurno::before {
+	content: "";
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	border: 2px solid var(--border-strong);
+	background-color: transparent;
+	flex: none;
+}
+
+.statoTurno {
+	font-size: 0.8em;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--blue-light);
+	white-space: nowrap;
+}
+
+.statoTurno.pochi {
+	color: var(--wait);
+}
+
+#formPrenota ul input:checked + label {
+	border-bottom: 1px solid var(--border-mid);
+	border-left: 3px solid var(--red-bright);
+	padding: 0.7em 0 0.7em 0.7em;
+	background-color: rgba(238, 43, 59, 0.06);
+}
+
+#formPrenota ul input:checked + label .orarioTurno {
+	font-weight: 700;
+}
+
+#formPrenota ul input:checked + label .orarioTurno::before {
+	border-color: var(--red-bright);
+	background-color: var(--red-bright);
+	box-shadow: inset 0 0 0 3px var(--surface);
+}
+
+#formPrenota ul input:checked + label .statoTurno {
+	color: var(--fg);
+}
+
+#formPrenota ul input:checked + label .statoTurno::after {
+	content: " · Scelto";
+}
+
+#formPrenota ul input:focus-visible + label {
+	outline: 3px solid var(--blue-light);
+	outline-offset: 2px;
+}
+
+#formPrenota ul input:disabled + label {
+	opacity: 0.58;
+	cursor: not-allowed;
+}
+
+#formPrenota ul input:disabled + label .orarioTurno {
+	text-decoration: line-through;
+	color: var(--fg-subtle);
+}
+
+#formPrenota ul input:disabled + label .orarioTurno::before {
+	border-color: var(--border-mid);
+}
+
+#formPrenota ul input:disabled + label .statoTurno {
+	color: var(--fg-subtle);
+}
+
+/* Barra totale e conferma — unica linea bianca spessa in alto (design.html) */
+#formPrenota > p {
+	grid-area: summary;
+	display: flex;
+	align-items: baseline;
+	gap: 1em;
+	flex-wrap: wrap;
+	margin: 0 -2.5rem 0 0;
+	padding: 1.35rem 2.5rem 0 0;
+	background-color: transparent;
+	border: 0;
+	border-top: 3px solid var(--fg);
+	border-radius: 0;
+	font-size: 0.88em;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--fg-muted);
+}
+
+#formPrenota output {
+	font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+	font-size: 2.75rem;
+	font-weight: 800;
+	line-height: 1;
+	color: var(--fg);
+}
+
+#formPrenota > .azioniForm {
+	grid-area: actions;
+	margin: 0;
+	justify-content: flex-end;
+	align-self: stretch;
+	align-items: center;
+	padding: 1.35em 0 0;
+	background-color: transparent;
+	border: 0;
+	border-top: 3px solid var(--fg);
+	border-radius: 0;
+}
+
+/*
+===================
+AREE RISERVATE — ELEMENTI COMUNI
+===================
+*/
+
+/* Ancore interne di sezione */
+main > nav ul {
+	list-style: none;
+	margin: 1.25em 0 2.25em;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.65em;
+}
+
+main > nav a {
+	display: inline-block;
+	padding: 0.5em 0.95em;
+	font-size: 0.85em;
+	font-weight: 600;
+	border: 1px solid var(--border-mid);
+	border-radius: 2px;
+	background-color: var(--surface);
+	color: var(--fg-muted);
+	text-decoration: none;
+	transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+main > nav a:visited {
+	color: var(--visited);
+}
+
+main > nav a:hover,
+main > nav a:focus-visible {
+	border-color: var(--blue-light);
+	color: var(--fg);
+}
+
+#riepilogoPilota,
+#tempiPilota,
+#prenotazioniAttive,
+#storicoPrenotazioni,
+#gestionePrenotazioni,
+#circuitiCatalogo,
+#aggiungiCircuito,
+#riepilogoPrenotazione,
+#assegnazionePiloti {
+	margin-bottom: 3.25em;
+}
+
+/* Bande diagonali alternate nelle aree riservate (design.html) */
+#tempiPilota,
+#storicoPrenotazioni,
+#circuitiCatalogo,
+#aggiungiCircuito,
+#assegnazionePiloti {
+	background-color: var(--surface);
+	padding: 4.25em 2.5em 4.5em;
+	margin: 1.5em -2.5em 2.5em;
+	clip-path: polygon(0 36px, 100% 0, 100% calc(100% - 36px), 0 100%);
+}
+
+#riepilogoPilota h2,
+#tempiPilota h2,
+#prenotazioniAttive h2,
+#storicoPrenotazioni h2,
+#gestionePrenotazioni h2,
+#circuitiCatalogo h2,
+#aggiungiCircuito h2,
+#riepilogoPrenotazione h2,
+#assegnazionePiloti h2 {
+	font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+	font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+	font-weight: 800;
+	line-height: 0.98;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: var(--fg);
+	margin: 0 0 0.55em;
+}
+
+#tempiPilota > header,
+#prenotazioniAttive > header,
+#storicoPrenotazioni > header,
+#gestionePrenotazioni > header,
+#circuitiCatalogo > header,
+#assegnazionePiloti > header {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 0.65em 1.25em;
+	margin-bottom: 1.5em;
+}
+
+#tempiPilota > header h2,
+#prenotazioniAttive > header h2,
+#storicoPrenotazioni > header h2,
+#gestionePrenotazioni > header h2,
+#circuitiCatalogo > header h2,
+#assegnazionePiloti > header h2 {
+	margin: 0;
+	flex: 1 1 100%;
+}
+
+#tempiPilota > header p,
+#prenotazioniAttive > header p,
+#storicoPrenotazioni > header p,
+#gestionePrenotazioni > header p,
+#circuitiCatalogo > header p {
+	margin: 0;
+	color: var(--fg-subtle);
+	font-size: 0.92em;
+	flex: 1 1 22em;
+}
+
+#assegnazionePiloti > header {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.45em;
+}
+
+#assegnazionePiloti > header p {
+	margin: 0;
+	color: var(--fg-subtle);
+	font-size: 0.92em;
+}
+
+#contatorePosti {
+	font-size: 0.96em;
+	font-weight: 600;
+	color: var(--fg-muted);
+}
+
+/* Riquadri KPI — stesso stile card grigia con bordo superiore colorato (design.html) */
+#riepilogoPilota dl,
+#gestionePrenotazioni > dl,
+#riepilogoPrenotazione dl {
+	margin: 1em 0 1.5em;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 1.125em;
+}
+
+#riepilogoPilota dl > div,
+#gestionePrenotazioni > dl > div,
+#riepilogoPrenotazione dl > div {
+	background-color: var(--surface);
+	border: 1px solid var(--border);
+	border-top: 3px solid var(--red-bright);
+	padding: 1.25em 1.35em;
+	display: flex;
+	flex-direction: column;
+	gap: 0.35em;
+}
+
+#riepilogoPilota dl > div:nth-child(4n + 2),
+#gestionePrenotazioni > dl > div:nth-child(4n + 2),
+#riepilogoPrenotazione dl > div:nth-child(4n + 2) {
+	border-top-color: var(--tri-mid);
+}
+
+#riepilogoPilota dl > div:nth-child(4n + 3),
+#gestionePrenotazioni > dl > div:nth-child(4n + 3),
+#riepilogoPrenotazione dl > div:nth-child(4n + 3) {
+	border-top-color: var(--blue-light);
+}
+
+#riepilogoPilota dt,
+#gestionePrenotazioni > dl dt,
+#riepilogoPrenotazione dt {
+	font-size: 0.8em;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--fg-muted);
+}
+
+#riepilogoPilota dd,
+#gestionePrenotazioni > dl dd,
+#riepilogoPrenotazione dd {
+	margin: 0;
+	font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+	font-size: 2.35rem;
+	font-weight: 800;
+	line-height: 1.05;
+	text-transform: uppercase;
+	color: var(--fg);
+}
+
+/*
+===================
+TABELLE AREE RISERVATE (design.html)
+===================
+*/
+.tabellaWrapper {
+	width: 100%;
+	overflow-x: auto;
+}
+
+.tabellaWrapper table {
+	width: 100%;
+	border-collapse: collapse;
+	text-align: left;
+	font-size: 0.94em;
+}
+
+#prenotazioniAttive table,
+#storicoPrenotazioni table {
+	table-layout: fixed;
+}
+
+#prenotazioniAttive thead th:nth-child(1),
+#storicoPrenotazioni thead th:nth-child(1) {
+	width: 18%;
+}
+
+#prenotazioniAttive thead th:nth-child(2),
+#storicoPrenotazioni thead th:nth-child(2) {
+	width: 12%;
+}
+
+#prenotazioniAttive thead th:nth-child(3),
+#storicoPrenotazioni thead th:nth-child(3) {
+	width: 36%;
+}
+
+#prenotazioniAttive thead th:nth-child(4),
+#storicoPrenotazioni thead th:nth-child(4) {
+	width: 12%;
+}
+
+#prenotazioniAttive thead th:nth-child(5),
+#storicoPrenotazioni thead th:nth-child(5) {
+	width: 22%;
+}
+
+.tabellaWrapper caption {
+	caption-side: top;
+	text-align: left;
+	font-size: 0.88em;
+	font-weight: 600;
+	color: var(--fg-muted);
+	padding: 0 0 0.75em;
+}
+
+.tabellaWrapper thead th {
+	text-align: left;
+	font-size: 0.75em;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--fg-subtle);
+	padding: 0.75em 0.8em;
+	border-bottom: 2px solid var(--fg);
+	white-space: nowrap;
+}
+
+.tabellaWrapper tbody th,
+.tabellaWrapper tbody td {
+	padding: 0.95em 0.8em;
+	border-bottom: 1px solid var(--border);
+	vertical-align: middle;
+	font-variant-numeric: tabular-nums;
+	color: var(--fg);
+}
+
+.tabellaWrapper tbody th[scope="row"] {
+	font-weight: 600;
+}
+
+.tabellaWrapper tbody tr:hover {
+	background-color: var(--surface);
+}
+
+.tabellaWrapper tfoot td {
+	font-size: 0.85em;
+	color: var(--fg-subtle);
+	background-color: var(--surface-2);
+	border-top: 2px solid var(--border-mid);
+	padding: 0.65em 0.9em;
+}
+
+#circuitiCatalogo thead th,
+#circuitiCatalogo tbody th,
+#circuitiCatalogo tbody td {
+	padding: 0.95em 1.1em;
+}
+
+#circuitiCatalogo thead th:first-child,
+#circuitiCatalogo tbody th:first-child {
+	padding-left: 0;
+}
+
+#circuitiCatalogo thead th:last-child,
+#circuitiCatalogo tbody td:last-child {
+	padding-right: 0;
+	white-space: nowrap;
+}
+
+#circuitiCatalogo tbody td:nth-child(2),
+#circuitiCatalogo tbody td:nth-child(3),
+#circuitiCatalogo tbody td:nth-child(4) {
+	white-space: nowrap;
+}
+
+.tabellaWrapper td form {
+	display: inline-block;
+	margin: 0.22em 0;
+}
+
+.tabellaWrapper td a.btnSecondario {
+	margin: 0.22em 0.55em 0.22em 0;
+}
+
+.tabellaWrapper td button,
+.tabellaWrapper td .btnSecondario,
+.tabellaWrapper td .btnElimina {
+	padding: 0.44em 0.9em;
+	font-size: 0.84em;
+	border-width: 1.5px;
+	white-space: nowrap;
+}
+
+/* Tag di stato prenotazione / pilota */
+.statoBadge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35em;
+	padding: 0.22em 0.75em;
+	font-size: 0.82em;
+	font-weight: 600;
+	border-radius: 999px;
+	border: 1px solid var(--border-strong);
+	color: var(--fg-muted);
+	white-space: nowrap;
+}
+
+.statoBadge.ok {
+	border-color: var(--blue-light);
+	color: var(--blue-light);
+}
+
+.statoBadge.attesa {
+	border-color: var(--wait);
+	color: var(--wait);
+}
+
+.statoBadge.conclusa {
+	border-color: var(--fg);
+	color: var(--fg);
+	background-color: var(--surface-2);
+}
+
+.statoBadge.annullata {
+	border-style: dashed;
+	border-color: var(--border-strong);
+	color: var(--fg-subtle);
+}
+
+/* Box stato vuoto tratteggiato (design.html) */
+.statoVuoto {
+	border: 2px dashed var(--border-mid);
+	border-radius: 4px;
+	background-color: var(--surface-2);
+	padding: 2em 1.75em;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5em;
+	flex-wrap: wrap;
+}
+
+/* Paginazione */
+.paginazione {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1em;
+	flex-wrap: wrap;
+	margin-top: 1.5em;
+}
+
+.paginazione ul {
+	display: flex;
+	gap: 0.5em;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	flex-wrap: wrap;
+}
+
+.paginazione a,
+.paginazione span {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 2.75em;
+	min-height: 2.75em;
+	padding: 0 0.7em;
+	border: 1px solid var(--border-strong);
+	border-radius: 2px;
+	font-weight: 600;
+	font-size: 0.92em;
+	color: var(--fg);
+	text-decoration: none;
+}
+
+.paginazione a:hover {
+	border-color: var(--blue-light);
+}
+
+.paginazione .paginaCorrente {
+	background-color: var(--fg);
+	color: var(--bg);
+	border-color: var(--fg);
+}
+
+/*
+===================
+AREA ADMIN (filtri, legenda, aggiungi circuito — design.html)
+===================
+*/
+#gestionePrenotazioni > form[method="get"] {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+	gap: 1em;
+	align-items: end;
+	margin-bottom: 2em;
+	padding: 0;
+	background-color: transparent;
+	border: 0;
+}
+
+#gestionePrenotazioni > form[method="get"] .campoForm,
+#gestionePrenotazioni > form[method="get"] .azioniForm {
+	margin: 0;
+}
+
+#gestionePrenotazioni details {
+	margin-top: 2em;
+	border-top: 1px solid var(--border);
+	padding-top: 0.75em;
+}
+
+#gestionePrenotazioni details summary {
+	cursor: pointer;
+	font-weight: 600;
+	font-size: 1em;
+	padding: 0.6em 0;
+	color: var(--fg);
+}
+
+#gestionePrenotazioni details dl {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 0.9em 1.75em;
+	margin: 1em 0 0;
+	align-items: baseline;
+}
+
+#gestionePrenotazioni details dt {
+	font-weight: 700;
+	color: var(--blue-light);
+}
+
+#gestionePrenotazioni details dd {
+	margin: 0;
+	color: var(--fg-muted);
+}
+
+/* Form Aggiungi Circuito — 3 sezioni fieldset (design.html) */
+#aggiungiCircuito form > fieldset {
+	border: 0;
+	border-top: 1px solid var(--border);
+	padding: 0.65em 0 0.5em;
+	margin: 0 0 2em;
+}
+
+#aggiungiCircuito form > fieldset:first-of-type {
+	border-top: 0;
+	padding-top: 0;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.25em 2em;
+	align-items: start;
+}
+
+#aggiungiCircuito form > fieldset:first-of-type .campoForm {
+	margin-bottom: 0;
+}
+
+#aggiungiCircuito form > fieldset:first-of-type .campoForm:last-child {
+	grid-column: 1 / -1;
+}
+
+#aggiungiCircuito form > fieldset:nth-of-type(2) {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.25em 1.75em;
+	align-items: start;
+}
+
+#aggiungiCircuito form > fieldset:nth-of-type(2) .campoForm {
+	margin-bottom: 0;
+}
+
+#aggiungiCircuito form > fieldset:nth-of-type(2) .campoForm:nth-of-type(2) {
+	grid-column: 1 / -1;
+}
+
+#aggiungiCircuito form > fieldset:nth-of-type(3) {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.25em 1.5em;
+	align-items: start;
+}
+
+#aggiungiCircuito form > fieldset:nth-of-type(3) > .hintForm {
+	grid-column: 1 / -1;
+	margin: 0;
+}
+
+#aggiungiCircuito form > fieldset > legend {
+	grid-column: 1 / -1;
+	font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+	font-size: 1.38em;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--blue-light);
+	padding: 0 0.75em 0 0;
+	margin-bottom: 0.35em;
+}
+
+/* Sottogruppi Settore 1, 2, 3 */
+#aggiungiCircuito fieldset fieldset {
+	border: 0;
+	border-top: 3px solid var(--border-strong);
+	padding: 0.55em 0 0;
+	margin: 0;
+}
+
+#aggiungiCircuito fieldset fieldset:first-of-type {
+	border-top-color: var(--red-bright);
+}
+
+#aggiungiCircuito fieldset fieldset legend {
+	font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+	font-size: 1.35em;
+	font-weight: 800;
+	text-transform: uppercase;
+	color: var(--fg);
+	padding: 0 0.5em 0 0;
+	margin-bottom: 0.45em;
+}
+
+#aggiungiCircuito input,
+#aggiungiCircuito select,
+#aggiungiCircuito textarea {
+	background-color: var(--bg);
+}
+
+/*
+===================
+ASSEGNAZIONE PILOTI (admin-piloti.php — design.html)
+===================
+*/
+.listaPosti {
+	list-style: none;
+	margin: 1.25em 0 0;
+	padding: 0;
+	border-top: 1px solid var(--border);
+}
+
+.listaPosti li {
+	padding: 1.25em 0;
+	border-bottom: 1px solid var(--border);
+}
+
+.listaPosti fieldset {
+	position: relative;
+	border: 0;
+	padding: 0;
+	margin: 0;
+	display: grid;
+	grid-template-columns: 11.5em minmax(0, 1fr) minmax(0, 1fr);
+	grid-auto-rows: min-content;
+	gap: 0.4em 1.5em;
+	align-items: start;
+}
+
+.listaPosti legend {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 11.5em;
+	padding: 0;
+	margin: 0;
+	font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+	font-size: 1.6rem;
+	font-weight: 800;
+	line-height: 1;
+	text-transform: uppercase;
+	color: var(--fg);
+}
+
+.listaPosti fieldset > .statoBadge {
+	grid-column: 1;
+	justify-self: start;
+}
+
+.listaPosti fieldset > .statoBadge:first-of-type {
+	margin-top: 2.15rem;
+}
+
+.listaPosti .campoForm {
+	margin-bottom: 0;
+}
+
+.listaPosti .campoForm:first-of-type {
+	grid-column: 2;
+	grid-row: 1 / span 3;
+}
+
+.listaPosti .campoForm:last-of-type {
+	grid-column: 3;
+	grid-row: 1 / span 3;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 0.45em 0.55em;
+	align-items: stretch;
+}
+
+.listaPosti .campoForm:last-of-type label,
+.listaPosti .campoForm:last-of-type .hintForm {
+	grid-column: 1 / -1;
+	margin: 0;
+}
+
+.listaPosti .campoForm:last-of-type button {
+	padding: 0 1.05em;
+	font-size: 0.86em;
+	border-width: 1.5px;
+	white-space: nowrap;
+}
+
+#assegnazionePiloti input {
+	background-color: var(--bg);
+}
+
+.azioniSecondarie {
+	display: flex;
+	gap: 0.8em;
+	flex-wrap: wrap;
+	align-items: center;
+	margin-top: 1.5em;
+	padding-top: 1.25em;
+	border-top: 1px solid var(--border);
+}
+
+.azioniSecondarie form {
+	margin: 0;
+}

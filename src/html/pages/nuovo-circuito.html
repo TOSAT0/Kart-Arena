@@ -1,0 +1,149 @@
+    <main>
+        <hgroup>
+            <p>Area <span lang="en">admin</span> · gestione catalogo</p>
+            <h1>Nuovo circuito</h1>
+        </hgroup>
+
+        <p>Compila i dati tecnici, carica le immagini e suddividi il tracciato in settori per pubblicare un circuito in catalogo.</p>
+
+        <section id="aggiungiCircuito">
+            <h2>Aggiungi un nuovo circuito</h2>
+
+            <div id="messaggioCircuito" role="status">
+                <!-- [messaggioCircuito] -->
+            </div>
+
+            <p class="notaForm">I campi contrassegnati con * sono obbligatori.</p>
+
+            <form action="nuovo-circuito.php" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="azione" value="aggiungi_circuito" />
+
+                <fieldset>
+                    <legend>Dati generali del circuito</legend>
+
+                    <div class="campoForm">
+                        <label for="nomeCircuito">Nome circuito *</label>
+                        <input type="text" id="nomeCircuito" name="nome" maxlength="80" placeholder="Es. Passo Alpino" required="required" />
+                    </div>
+
+                    <div class="campoForm">
+                        <label for="ambientazioneCircuito">Ambientazione *</label>
+                        <input type="text" id="ambientazioneCircuito" name="ambientazione" maxlength="120" placeholder="Es. Discesa tra i pascoli alpini" required="required" />
+                    </div>
+
+                    <div class="campoForm">
+                        <label for="difficoltaCircuito">Difficoltà *</label>
+                        <select id="difficoltaCircuito" name="difficolta" required="required">
+                            <option value="">Seleziona una difficoltà</option>
+                            <option value="Base">Base · 50cc</option>
+                            <option value="Intermedia">Intermedia · 100cc</option>
+                            <option value="Avanzata">Avanzata · 150cc</option>
+                            <option value="Master">Master · 150cc+</option>
+                        </select>
+                    </div>
+
+                    <div class="campoForm">
+                        <label for="lunghezzaCircuito">Lunghezza in metri *</label>
+                        <input type="number" id="lunghezzaCircuito" name="lunghezza" min="300" max="5000" step="10" placeholder="Es. 1250" required="required" />
+                        <p class="hintForm">Inserisci un valore intero tra 300 e 5000 metri.</p>
+                    </div>
+
+                    <div class="campoForm">
+                        <label for="curveCircuito">Numero di curve *</label>
+                        <input type="number" id="curveCircuito" name="curve" min="4" max="40" placeholder="Es. 8" required="required" />
+                        <p class="hintForm">Valore compreso tra 4 e 40 curve.</p>
+                    </div>
+
+                    <div class="campoForm">
+                        <label for="descrizioneCircuito">Descrizione del percorso *</label>
+                        <textarea id="descrizioneCircuito" name="descrizione" rows="4" maxlength="1000" placeholder="Descrivi le caratteristiche tecniche del tracciato, i sorpassi e le insidie principali." required="required"></textarea>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Immagini del circuito</legend>
+
+                    <div class="campoForm">
+                        <label for="immagineCircuito">Foto di presentazione *</label>
+                        <input type="file" id="immagineCircuito" name="immagine" accept="image/webp,image/jpeg,image/png" required="required" />
+                        <p class="hintForm">Formati accettati: WebP, JPG o PNG (max 2 <abbr title="Megabyte">MB</abbr>, proporzione 16:9).</p>
+                    </div>
+
+                    <div class="campoForm">
+                        <label for="altImmagineCircuito">Descrizione della foto (testo alternativo) *</label>
+                        <input type="text" id="altImmagineCircuito" name="alt_immagine" maxlength="100" placeholder="Es. Tracciato asfaltato immerso nei prati alpini con cordoli rossi e bianchi" required="required" />
+                        <p class="hintForm">Necessaria per <span lang="en">screen reader</span> e <abbr title="Search Engine Optimization" lang="en">SEO</abbr> (75–100 caratteri).</p>
+                    </div>
+
+                    <div class="campoForm">
+                        <label for="mappaCircuito">Mappa del tracciato *</label>
+                        <input type="file" id="mappaCircuito" name="mappa" accept="image/png,image/svg+xml,image/webp" required="required" />
+                        <p class="hintForm">Formati accettati: PNG, SVG o WebP (max 2 <abbr title="Megabyte">MB</abbr>, sfondo trasparente).</p>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Settori e modalità del kart lungo il tracciato</legend>
+                    <p class="hintForm">Suddividi il giro da 1 a 3 settori. Il settore 1 è obbligatorio; la somma delle percentuali inserite deve essere pari al 100%.</p>
+
+                    <fieldset>
+                        <legend>Settore 1 (obbligatorio)</legend>
+                        <div class="campoForm">
+                            <label for="modalitaSettore1">Modalità settore 1 *</label>
+                            <select id="modalitaSettore1" name="settore1_modalita" required="required">
+                                <option value="Classica">Classica</option>
+                                <option value="Antigravità">Antigravità</option>
+                                <option value="Classica subacquea">Classica subacquea</option>
+                                <option value="Antigravità subacquea">Antigravità subacquea</option>
+                            </select>
+                        </div>
+                        <div class="campoForm">
+                            <label for="percentualeSettore1">Percentuale settore 1 (%) *</label>
+                            <input type="number" id="percentualeSettore1" name="settore1_percentuale" min="1" max="100" value="100" required="required" />
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Settore 2 (opzionale)</legend>
+                        <div class="campoForm">
+                            <label for="modalitaSettore2">Modalità settore 2</label>
+                            <select id="modalitaSettore2" name="settore2_modalita">
+                                <option value="">Nessun secondo settore</option>
+                                <option value="Classica">Classica</option>
+                                <option value="Antigravità">Antigravità</option>
+                                <option value="Classica subacquea">Classica subacquea</option>
+                                <option value="Antigravità subacquea">Antigravità subacquea</option>
+                            </select>
+                        </div>
+                        <div class="campoForm">
+                            <label for="percentualeSettore2">Percentuale settore 2 (%)</label>
+                            <input type="number" id="percentualeSettore2" name="settore2_percentuale" min="0" max="99" placeholder="0" />
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Settore 3 (opzionale)</legend>
+                        <div class="campoForm">
+                            <label for="modalitaSettore3">Modalità settore 3</label>
+                            <select id="modalitaSettore3" name="settore3_modalita">
+                                <option value="">Nessun terzo settore</option>
+                                <option value="Classica">Classica</option>
+                                <option value="Antigravità">Antigravità</option>
+                                <option value="Classica subacquea">Classica subacquea</option>
+                                <option value="Antigravità subacquea">Antigravità subacquea</option>
+                            </select>
+                        </div>
+                        <div class="campoForm">
+                            <label for="percentualeSettore3">Percentuale settore 3 (%)</label>
+                            <input type="number" id="percentualeSettore3" name="settore3_percentuale" min="0" max="98" placeholder="0" />
+                        </div>
+                    </fieldset>
+                </fieldset>
+
+                <div class="azioniForm">
+                    <button type="submit">Pubblica circuito</button>
+                    <a class="btnSecondario" href="area-admin.php#circuitiCatalogo">Torna ai circuiti</a>
+                </div>
+            </form>
+        </section>
+    </main>

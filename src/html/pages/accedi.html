@@ -1,18 +1,26 @@
     <main>
-        <h1>Accedi</h1>
-        <!-- [messaggioAccesso] -->
+        <div class="layoutAuth">
+            <div class="colonnaAuth">
+                <h1>Accedi</h1>
+                <!-- [messaggioAccesso] -->
 
-        <form action="accedi.php" method="post">
-            <div>
-                <label for="username">Nome utente</label>
-                <input type="text" id="username" name="username" value="[username]" autocomplete="username" required="required" />
-            </div>
-            <div>
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" autocomplete="current-password" required="required" />
-            </div>
-            <button type="submit">Accedi</button>
-        </form>
+                <form action="accedi.php" method="post">
+                    <div>
+                        <label for="username">Nome utente</label>
+                        <input type="text" id="username" name="username" value="[username]" placeholder="Inserisci username" autocomplete="username" required="required" />
+                    </div>
+                    <div>
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Inserisci password" autocomplete="current-password" required="required" />
+                    </div>
+                    <button type="submit">Accedi</button>
+                </form>
 
-        <p>Non hai un account? <a href="registrati.php">Registrati</a></p>
+                <p>Non hai un account? <a href="registrati.php">Registrati</a></p>
+            </div>
+
+            <div class="visualAuth visualBox">
+                <img class="kartDecorativo kartAccedi" src="img/kart/kart-classica.webp" alt="" width="1000" height="563" />
+            </div>
+        </div>
     </main>
