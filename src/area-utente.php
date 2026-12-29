@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/php/sessione.php';
 require_once __DIR__ . '/php/funzioni/utenti.php';
+require_once __DIR__ . '/php/funzioni/prenotazioni.php';
 require_once __DIR__ . '/php/funzioni/formati.php';
 
 richiediLogin();
@@ -59,6 +60,12 @@ foreach (getTempiUtente($utente['id'], $pagine['paginaTempi'], $perPagina) as $g
 
 $righeAttive = '';
 foreach (getPrenotazioniUtente($utente['id'], 'attive') as $prenotazione) {
+    // prenota.php mette nell'indirizzo il codice della prenotazione appena creata
+    if ($prenotazione['codice'] === ($_GET['prenotata'] ?? '')) {
+        $messaggio = '<p class="messaggioSuccesso">Prenotazione confermata. Codice: <strong>' . $prenotazione['codice']
+            . '</strong>. Totale da saldare al box: ' . $prenotazione['num_piloti'] * PREZZO_PILOTA . ' €.</p>';
+    }
+
     $righeAttive .= '<tr>'
         . '<th scope="row" data-title="Data">' . formattaData($prenotazione['data_sessione']) . '</th>'
         . '<td data-title="Turno">' . substr($prenotazione['turno'], 0, 5) . '</td>'
