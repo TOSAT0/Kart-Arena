@@ -21,16 +21,15 @@
 
                 <div class="campoForm">
                     <label for="data">Data della sessione *</label>
-                    <input type="date" id="data" name="data" min="[oggi]" required="required" />
+                    <input type="date" id="data" name="data" min="[oggi]" value="[data]" required="required" />
                 </div>
             </fieldset>
 
             <fieldset>
                 <legend>Fascia oraria *</legend>
-                <p class="hintForm">Turni da 25 minuti ogni mezz'ora nell'orario di apertura (18:00 – 23:00, con 5 minuti di cambio kart tra una gara e l'altra). Scegli circuito e data per vedere i posti liberi.</p>
-                <ul>
-                    <!-- [listaTurni] -->
-                </ul>
+                <p class="hintForm">Turni da 25 minuti ogni mezz'ora nell'orario di apertura (18:00 – 23:00, con 5 minuti di cambio kart tra una gara e l'altra). Il lunedì siamo chiusi.</p>
+                <p id="statoTurni" role="status"></p>
+                <ul id="listaTurni" data-turno="[turno]"></ul>
             </fieldset>
 
             <fieldset>
@@ -38,13 +37,13 @@
 
                 <div class="campoForm">
                     <label for="piloti">Numero di piloti *</label>
-                    <input type="number" id="piloti" name="piloti" min="1" max="12" required="required" />
+                    <input type="number" id="piloti" name="piloti" min="1" max="12" value="[piloti]" required="required" />
                     <p class="hintForm">Da 1 a 12 piloti, 25 € a pilota.</p>
                 </div>
 
                 <div class="campoForm">
                     <label for="note">Note per lo <span lang="en">staff</span> (facoltative)</label>
-                    <textarea id="note" name="note" rows="3" maxlength="500"></textarea>
+                    <textarea id="note" name="note" rows="3" maxlength="500">[note]</textarea>
                     <p class="hintForm">Ad esempio: compleanno o richieste particolari.</p>
                 </div>
             </fieldset>
@@ -55,3 +54,4 @@
             </div>
         </form>
     </main>
+    <script src="js/prenota.js"></script>
