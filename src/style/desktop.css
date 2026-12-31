@@ -334,11 +334,6 @@ main > p {
 	color: var(--on-red);
 }
 
-.btnPrimario:link {
-	color: var(--on-red);
-	text-decoration: none;
-}
-
 .btnPrimario:hover {
 	background-color: var(--red-hover);
 	border-color: var(--red-hover);
@@ -355,11 +350,6 @@ main > p {
 	background-color: transparent;
 	border-color: var(--fg);
 	color: var(--fg);
-}
-
-.btnSecondario:link {
-	color: var(--fg);
-	text-decoration: none;
 }
 
 .btnSecondario:visited {
