@@ -1,4 +1,4 @@
-    <main>
+    <main id="contenuto" class="paginaCircuito" tabindex="-1">
         <hgroup>
             <p>[ambientazione] · [difficolta] · [cilindrata]</p>
             <h1>[nomeCircuito]</h1>
@@ -6,11 +6,11 @@
 
         <p>[descrizione]</p>
 
-        <img src="img/circuiti/[slug].webp" alt="Mappa del tracciato [nomeCircuito]" width="1000" height="930" />
+        <img src="img/circuiti/[slug].webp" alt="Mappa del tracciato [nomeCircuito]." width="1000" height="930" />
 
         <ul>
-            <li><a href="prenota.php?circuito=[slug]">Prenota questo circuito</a></li>
-            <li><a href="circuiti.php">Tutti i circuiti</a></li>
+            <li><a class="btnPrimario" href="prenota.php?circuito=[slug]">Prenota questo circuito</a></li>
+            <li><a class="btnSecondario" href="circuiti.php">Tutti i circuiti</a></li>
         </ul>
 
         <dl>
@@ -24,7 +24,7 @@
                 <dd><time datetime="[recordDurata]">[recordTempo]</time> di [recordPilota]</dd>
         </dl>
 
-        <section>
+        <section id="settoriCircuito">
             <h2>Settori del tracciato</h2>
             <p>Il giro è diviso in [numeroSettori] settori.</p>
             <ol>
@@ -32,10 +32,10 @@
             </ol>
         </section>
 
-        <section>
+        <section id="tempiCircuito">
             <h2>Tempi migliori</h2>
-            <p>La classifica è ordinata dal tempo più veloce. Per ogni giro sono indicati posizione, pilota, tempo e data.</p>
-            <table>
+            <p id="descrizioneTempi">La classifica è ordinata dal tempo più veloce. Per ogni giro sono indicati posizione, pilota, tempo e data.</p>
+            <table aria-describedby="descrizioneTempi">
                 <caption>Tempi migliori sul giro del circuito [nomeCircuito]</caption>
                 <thead>
                     <tr>
@@ -51,8 +51,8 @@
             </table>
         </section>
 
-        <section>
+        <section class="invito">
             <h2>Pronto a battere il record?</h2>
-            <p><a href="prenota.php?circuito=[slug]">Prenota questo circuito</a></p>
+            <p><a class="btnPrimario" href="prenota.php?circuito=[slug]">Prenota questo circuito</a></p>
         </section>
     </main>
